@@ -88,6 +88,7 @@ h3{ font-size:22px; margin:22px 0 8px; }
 .review-card p{ margin:0; color:var(--text-secondary); }
 ul{ padding-left:1.2em; }
 li{ margin:6px 0; }
+.table-scroll{ overflow-x:auto; }
 table{ width:100%; border-collapse:collapse; background:var(--surface); }
 th, td{ text-align:left; padding:10px 12px; border-bottom:1px solid var(--border-subtle); vertical-align:top; }
 th{ font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); }
@@ -103,6 +104,18 @@ th{ font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--
 }
 @media (max-width:839px){
   h1{ font-size:32px; }
+  .bonus-table, .bonus-table tbody, .bonus-table tr, .bonus-table td{ display:block; width:100%; }
+  .bonus-table thead{
+    position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);
+  }
+  .bonus-table{ position:relative; }
+  .bonus-table tr{ padding:12px; border-bottom:1px solid var(--border-subtle); }
+  .bonus-table td{ border:0; padding:3px 0; }
+  .bonus-table td::before{
+    content:attr(data-label);
+    display:block; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--text-muted); font-weight:600;
+  }
   .review-hero, .review-card, .glance, .card-grid, .foot-grid{ grid-template-columns:1fr; }
   .review-art{ flex-direction:column; align-items:stretch; width:min(100%, 340px); }
   .card-art{ width:100%; }
