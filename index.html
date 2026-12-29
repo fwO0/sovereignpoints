@@ -1345,6 +1345,11 @@ table.cmp tr.diff td{background:transparent}
   border-radius:2px; padding:14px 16px; margin-top:16px; line-height:1.7; overflow-x:auto;
   font-variant-numeric:tabular-nums lining-nums;
 }
+.calc .formula sup{
+  font-size:.72em; line-height:1; vertical-align:baseline; position:relative; top:-.42em;
+  margin:0 .18em 0 .04em;
+}
+.calc .formula .formula-term{ white-space:nowrap; }
 .calc .storage-line{ font-size:13px; color:var(--text-muted); font-weight:500; margin:12px 0 0; }
 .gov-block{ padding:24px 0; border-bottom:1px solid var(--border-subtle); }
 .gov-block:last-child{ border-bottom:none; }
@@ -1960,7 +1965,7 @@ html, body{ overflow-x:clip; }
             <div><div class="v" id="ncAfterFees">$340.00</div><div class="k">Net after fees, before tax and interest</div></div>
           </div>
         </div>
-        <div class="formula">Net = Bonus − (Monthly fee × Fee months) − (Bonus × Tax rate) − Balance × [(1 + APY)<sup>Months ÷ 12</sup> − 1]</div>
+        <div class="formula">Net = Bonus − (Monthly fee × Fee months) − (Bonus × Tax rate) − Balance × [<span class="formula-term">(1 + APY)<sup>Months/12</sup> − 1</span>]</div>
         <p class="storage-line">Nothing you type here is stored or sent anywhere — the math runs in your browser.</p>
       </div>
 
