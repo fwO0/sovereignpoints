@@ -127,7 +127,7 @@
   .icon{ width:20px; height:20px; flex:none; vertical-align:-4px; }
   button{ transition:background-color 120ms var(--ease), color 120ms var(--ease), border-color 120ms var(--ease); }
   .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
-  .steps>*, .codes>*, .rules>*, .award-details>*, .state-result>*, .offer-grid>*, .foot-grid>*, .feature>*, .cmp-m-vals>*, .cr-sub>*, .calc-odds>*, .cmp-selectors>*, .route-row>*{ min-width:0; }
+  .steps>*, .codes>*, .award-details>*, .state-result>*, .offer-grid>*, .foot-grid>*, .feature>*, .cmp-m-vals>*, .cr-sub>*, .cmp-selectors>*, .route-row>*{ min-width:0; }
   .mathbox, .codebox, .cmp-wrap{ max-width:100%; }
   :focus-visible{ outline:2px solid var(--focus); outline-offset:2px; }
 
@@ -586,8 +586,6 @@
   }
   .calc input.invalid{ border-color:var(--negative); }
   .calc-row{ margin-bottom:12px; }
-  .calc-odds{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  @media (max-width:420px){ .calc-odds{ grid-template-columns:1fr; } }
   .calc-err{ display:none; color:var(--negative); font-size:14px; font-weight:600; margin:8px 0 0; }
   .calc-err.show{ display:block; }
   .calc-results{ margin-top:16px; background:var(--surface-secondary); border:1px solid var(--border-subtle); border-radius:4px; padding:18px; }
@@ -670,16 +668,6 @@
   .earns b{ color:var(--gold-text); font-weight:600; }
   .sub-head{ font-family:"Newsreader", Georgia, serif; font-size:24px; line-height:32px; font-weight:500; letter-spacing:-0.015em; margin:36px 0 4px; }
   .sub-head + p{ color:var(--text-secondary); margin:4px 0 0; font-size:15px; max-width:68ch; }
-
-  /* ---------- rules / faq ---------- */
-  .rules{ display:grid; grid-template-columns:1fr 1fr; gap:0 32px; margin-top:8px; }
-  @media (max-width:860px){ .rules{ grid-template-columns:1fr; } }
-  .rule{ padding:20px 0; border-bottom:1px solid var(--border-subtle); }
-  .rule h3{ margin:0 0 8px; font-size:17px; font-weight:600; font-family:"Inter",sans-serif; letter-spacing:0; }
-  .rule p, .rule li{ font-size:15px; line-height:23px; color:var(--text-secondary); }
-  .rule ul{ margin:6px 0 0; padding-left:19px; } .rule li{ margin:5px 0; }
-  .rule strong{ color:var(--text-primary); font-weight:600; }
-  .help-line .big{ font-size:24px; font-weight:600; color:var(--negative); font-variant-numeric:tabular-nums; }
 
   /* ---------- back to top ---------- */
   #backTop{
@@ -929,16 +917,16 @@ nav.topnav a{font-size:13px;color:var(--text-primary);padding:12px}
 .awards-head .tag{font:italic 24px/1.25 var(--serif)}
 table.cmp thead th{background:var(--surface-secondary);font-weight:600}
 table.cmp tbody th.attr{color:var(--text-primary);font-weight:500}
-.award-card h3,.step h3,.rule h3,.code-card h3,.route-row h3,.calc h3,.sr-card h3,.sub-head{font:500 25px/1.15 var(--serif);letter-spacing:-.02em}
-.step,.award-card,.rule,.code-card{padding-block:24px}
-.step p,.step li,.award-card p,.rule p,.rule li,.code-card p{font-weight:400;line-height:1.6}
+.award-card h3,.step h3,.code-card h3,.route-row h3,.calc h3,.sr-card h3,.sub-head{font:500 25px/1.15 var(--serif);letter-spacing:-.02em}
+.step,.award-card,.code-card{padding-block:24px}
+.step p,.step li,.award-card p,.code-card p{font-weight:400;line-height:1.6}
 .step .n,.route-row .wk{letter-spacing:.12em;font-size:11px}
-.mathbox,.codebox,.calc-results,.tax,.help-line{border-radius:2px}
+.mathbox,.codebox,.calc-results,.tax{border-radius:2px}
 .mathbox{padding:16px}
 .tax{margin-top:40px;padding:24px;border:var(--hair)}
 .tax h2{font:500 26px/1.2 var(--serif)}
 .calc,.statebox{background:var(--surface);padding:clamp(16px,3vw,40px);border:var(--hair);border-radius:2px}
-.calc input,.state-controls select,.codebox,.rule,.step,.code-card,.calc,.statebox,.cmp-mobile,.cmp-m-vals>*{min-width:0;max-width:100%}
+.calc input,.state-controls select,.codebox,.step,.code-card,.calc,.statebox,.cmp-mobile,.cmp-m-vals>*{min-width:0;max-width:100%}
 .route-row h3{font-size:22px;margin-bottom:4px}
 #about .chap-eyebrow{display:none}
 #about .about-copy{font:400 clamp(22px,2.1vw,32px)/1.4 var(--serif);max-width:52ch}
@@ -950,14 +938,14 @@ footer{padding-block:48px}.foot-group h3{color:var(--gold-text)}
 :is(#playbook,#route)>.wrap>.sec-sub{grid-column:1;align-self:start}
 :is(#playbook,#route)>.wrap>.section-figure{grid-column:2;grid-row:1/3;margin:0 0 24px;align-self:center}
 .section-figure img{aspect-ratio:1.85}
-.steps,.rules,.codes,.award-details{column-gap:48px}
+.steps,.codes,.award-details{column-gap:48px}
 #about .wrap{display:grid;grid-template-columns:1fr 3fr;gap:16px;border-top:var(--hair);padding-top:40px}
 #about .sec-head{grid-row:1/3;border:none}#about p{margin:0}
 }
 @media(max-width:599px){
 .feature-copy p:not(.chap-eyebrow){font-size:15px}
-.step h3,.code-card h3,.rule h3,.award-card h3{font-size:23px}
-.tax{padding:16px}.calc-odds>*{min-width:0}
+.step h3,.code-card h3,.award-card h3{font-size:23px}
+.tax{padding:16px}
 .foot-grid,.foot-legal,.codebox,.route-row,.offer-verified,.calc-actions{overflow-wrap:anywhere}
 }
 @media print{.terms-view dl{display:grid!important}.bottombar,header.sitebar{position:static}}
@@ -1606,8 +1594,8 @@ html, body{ overflow-x:clip; }
     <a href="#card-awards" data-nav="card-awards">2026 Awards <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
     <a href="#updates" data-nav="updates">What changed <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
     <a href="#guides" data-nav="guides">Guides <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
-    <a href="#codes" data-nav="codes">Referral codes <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
     <a href="#about" data-nav="about">About <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
+    <a href="#codes" data-nav="codes">Referral codes <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
     <a href="#signup" data-nav="signup">Email updates <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
   </nav>
   <div id="progressBar" aria-hidden="true"></div>
@@ -1852,29 +1840,11 @@ html, body{ overflow-x:clip; }
     </div>
   </section>
 
-  <div class="wrap">
-    <!-- ================= TAX WARNING (condensed) ================= -->
-    <figure class="section-figure"><picture><img src="/img/2c1d05548336.webp" width="1584" height="990" alt="A fountain pen resting on a gilt-edged leather journal, under a brass lamp" loading="lazy" decoding="async" /></picture></figure>
-    <div class="tax" id="taxes-top">
-      <h2><svg class="icon" aria-hidden="true"><use href="#alert"/></svg> Read this first: the tax part</h2>
-      <p><strong>Bank bonuses are taxable income, and referral bonuses are taxable too.</strong></p>
-      <details id="taxDetails">
-        <summary>Read the full tax details <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></summary>
-        <ul>
-          <li><strong>Bank bonuses are taxable income.</strong> Banks report them as interest — expect a <strong>Form 1099-INT</strong> in January (SoFi uses 1099-MISC). Owe tax even if no form shows up.</li>
-          <li><strong>Referral bonuses are taxable too.</strong> When a card company pays you points for referring a friend, they value them (~1¢/point) and send a 1099-MISC. Regular credit card <em>signup</em> bonuses are generally treated as a spending rebate and not taxed — referrals are the exception.</li>
-          <li><strong>Keep records:</strong> save every offer's terms page, track dates and amounts in a simple spreadsheet, and set aside roughly 20–25% of bank-bonus profit if you're in a typical bracket.</li>
-        </ul>
-        <p class="fine">This is general information, not tax advice. If your numbers get big, a CPA for one hour is cheaper than an IRS letter.</p>
-      </details>
-    </div>
-  </div>
-
   <!-- ================= NEWS & ANALYSIS ================= -->
   <section id="updates" class="chapter">
     <div class="wrap">
       <span id="awards" class="hash-alias" aria-hidden="true"></span>
-      <div class="sec-head"><p class="chap-eyebrow">News &amp; analysis</p><div class="sec-head-row"><h2>What changed</h2><a class="sec-action text-link" href="#offers">View all offers <svg class="icon" style="width:15px;height:15px" aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+      <div class="sec-head"><p class="chap-eyebrow">News &amp; analysis</p><div class="sec-head-row"><h2>What changed</h2><a class="sec-action text-link" href="#offers">View latest offers <svg class="icon" style="width:15px;height:15px" aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
       <figure class="section-figure"><picture><img src="/img/06cbd75778f8.webp" width="1584" height="990" alt="View through an aircraft window at sunset — a wing over a golden coastline" loading="lazy" decoding="async" /></picture></figure>
       <div class="steps" style="margin-top:24px;">
         <div class="step"><div class="n">News</div><h3>SoFi adds a 1.10% APY boost</h3><p>New SoFi Checking and Savings members with eligible direct deposit now earn a <strong>+1.10% APY boost — up to 4.60% APY</strong> on savings for up to 6 months, on top of the up-to-$400 bonus in the offers above. The boost needs the direct deposit (or $5,000 in qualifying deposits) in place and maintained every 31 days.</p></div>
@@ -1896,9 +1866,10 @@ html, body{ overflow-x:clip; }
   <section id="guides" class="chapter guides-intro">
     <div class="wrap">
       <div class="sec-head"><p class="chap-eyebrow">Guides</p><div class="sec-head-row"><h2>How to use the offers</h2><a class="sec-action text-link" href="#offers">View latest offers <svg class="icon" style="width:15px;height:15px" aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
-      <p class="sec-sub">A beginner route, the mechanics behind bank bonuses, and what is live in your state.</p>
+      <p class="sec-sub">A beginner route, tax notes, the mechanics behind bank bonuses, and what is live in your state.</p>
       <div class="guide-links">
         <a class="btn-outline" href="#route">Your first $975</a>
+        <a class="btn-outline" href="#taxes">Tax notes</a>
         <a class="btn-outline" href="#playbook">The playbook</a>
         <a class="btn-outline" href="#states">By state</a>
       </div>
@@ -1907,17 +1878,36 @@ html, body{ overflow-x:clip; }
   <!-- ================= ROUTE ================= -->
   <section id="route" class="chapter">
     <div class="wrap">
-      <div class="sec-head"><p class="chap-eyebrow">Beginner route</p><div class="sec-head-row"><h2>Your first <span class="italic-accent">$975</span></h2><a class="sec-action text-link" href="#codes">See referral codes <svg class="icon" style="width:15px;height:15px" aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+      <div class="sec-head"><p class="chap-eyebrow">Beginner route</p><div class="sec-head-row"><h2>Your first <span class="italic-accent">$975</span></h2><a class="sec-action text-link" href="#offers">View latest offers <svg class="icon" style="width:15px;height:15px" aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
       <p class="sec-sub">A realistic beginner route using only the offers on this page, in the order that keeps every door open.</p>
       <figure class="section-figure"><picture><img src="/img/a0b9b2a36b79.webp" width="1584" height="990" alt="Two blank metal cards — one black, one champagne, each with a gold chip — resting on black marble" loading="lazy" decoding="async" /></picture></figure>
       <div class="route-list">
-        <div class="route-row"><div class="wk">WK 1</div><div><h3>Chase Total Checking — $400</h3><p>Open with the offer code, route $1,000 of direct deposits inside 90 days. Biggest easy bank bonus in the country right now.</p></div><div class="r-amt">$400<small>cash bonus</small></div></div>
+        <div class="route-row"><div class="wk">WK 1</div><div><h3>Chase Total Checking — $400</h3><p>Open with the offer, route $1,000 of direct deposits inside 90 days. Biggest easy bank bonus in the country right now.</p></div><div class="r-amt">$400<small>cash bonus</small></div></div>
         <div class="route-row"><div class="wk">WK 2</div><div><h3>Wells Fargo Everyday Checking — $325</h3><p>Same direct-deposit play, second bank. Split your paycheck deposit or move it after Chase posts — just don't miss either 90-day window.</p></div><div class="r-amt">$325<small>cash bonus</small></div></div>
         <div class="route-row"><div class="wk">WK 3</div><div><h3>Capital One 360 Checking — $250</h3><p>Two $500+ direct deposits in 75 days, zero monthly fee, so there's nothing to claw it back. The set-and-forget one.</p></div><div class="r-amt">$250<small>cash bonus</small></div></div>
       </div>
-      <p class="sec-sub" style="margin-top:14px;">Total: <strong>$975</strong> — before taxes (see the tax notes on this page; bank bonuses arrive with a 1099-INT). Then stop and reassess.</p>
+      <p class="sec-sub" style="margin-top:14px;">Total: <strong>$975</strong> — before taxes (see the <a href="#taxes">tax notes</a> below; bank bonuses arrive with a 1099-INT). Then stop and reassess.</p>
     </div>
   </section>
+
+  <div class="wrap">
+    <!-- ================= TAX NOTES ================= -->
+    <figure class="section-figure"><picture><img src="/img/2c1d05548336.webp" width="1584" height="990" alt="A fountain pen resting on a gilt-edged leather journal, under a brass lamp" loading="lazy" decoding="async" /></picture></figure>
+    <div class="tax" id="taxes">
+      <span id="taxes-top" class="hash-alias" aria-hidden="true"></span>
+      <h2><svg class="icon" aria-hidden="true"><use href="#alert"/></svg> Tax notes</h2>
+      <p><strong>Bank bonuses are taxable income, and referral bonuses are taxable too.</strong></p>
+      <details id="taxDetails">
+        <summary>Read the full tax details <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></summary>
+        <ul>
+          <li><strong>Bank bonuses are taxable income.</strong> Banks report them as interest — expect a <strong>Form 1099-INT</strong> in January (SoFi uses 1099-MISC). Owe tax even if no form shows up.</li>
+          <li><strong>Referral bonuses are taxable too.</strong> When a card company pays you points for referring a friend, they value them (~1¢/point) and send a 1099-MISC. Regular credit card <em>signup</em> bonuses are generally treated as a spending rebate and not taxed — referrals are the exception.</li>
+          <li><strong>Keep records:</strong> save every offer's terms page, track dates and amounts in a simple spreadsheet, and set aside roughly 20–25% of bank-bonus profit if you're in a typical bracket.</li>
+        </ul>
+        <p class="fine">This is general information, not tax advice. If your numbers get big, a CPA for one hour is cheaper than an IRS letter.</p>
+      </details>
+    </div>
+  </div>
 
   <!-- ================= PLAYBOOK ================= -->
   <section id="playbook" class="chapter alt">
@@ -1950,7 +1940,7 @@ html, body{ overflow-x:clip; }
 
       <div class="calc" id="netcalc">
         <h3><svg class="icon" aria-hidden="true"><use href="#calc"/></svg> What you actually keep</h3>
-        <p>Run any bank bonus through the costs the headline leaves out — the monthly fee for the months you would actually pay it, the tax on the bonus, and the interest the held balance could have earned somewhere else. The defaults below are the Chase Total Checking numbers from the feed.</p>
+        <p>Run any bank bonus through the costs the headline leaves out — the monthly fee for the months you would actually pay it, the tax on the bonus, and the interest the held balance could have earned somewhere else. The defaults below are the Chase Total Checking numbers from the offers on this page.</p>
         <div class="calc-grid">
           <div class="calc-row"><label for="ncBonus">Bonus amount ($)</label><input id="ncBonus" type="number" inputmode="decimal" min="0" value="400" /></div>
           <div class="calc-row"><label for="ncMonths">Months the account must stay open</label><input id="ncMonths" type="number" inputmode="decimal" min="0" value="6" /></div>
@@ -1973,10 +1963,6 @@ html, body{ overflow-x:clip; }
         <p class="storage-line">Nothing you type here is stored or sent anywhere — the math runs in your browser.</p>
       </div>
 
-      <figure class="section-figure"><picture><img src="/img/4742a2b61d95.webp" width="1584" height="990" alt="An empty airport lounge at golden hour — leather chairs facing the runway" loading="lazy" decoding="async" /></picture></figure>
-
-      <figure class="section-figure" style="grid-column:1/-1;grid-row:auto;"><picture><img src="/img/01c2a1e837a1.webp" width="1584" height="990" alt="An antique parchment map of a coastline under a brass magnifying glass" loading="lazy" decoding="async" /></picture></figure>
-
     </div>
   </section>
 
@@ -1993,55 +1979,6 @@ html, body{ overflow-x:clip; }
         </div>
         <div class="state-placeholder" id="statePlaceholder">Select your state above to see what's live there — and the recommended first move for that state.</div>
         <div class="state-result" id="stateResult" hidden></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= RULES & FAQ ================= -->
-  <section id="rules" class="chapter">
-    <div class="wrap">
-      <div class="sec-head"><p class="chap-eyebrow">Rules &amp; FAQ</p><div class="sec-head-row"><h2>House rules <span class="italic-accent">— don't beat yourself</span></h2><a class="sec-action text-link" href="#taxes">Read the tax notes <svg class="icon" style="width:15px;height:15px" aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
-      <div class="rules">
-        <div class="rule">
-          <h3>Who this is not for</h3>
-          <ul>
-            <li><strong>Anyone with a gambling problem, past or present.</strong> Seriously — skip anything that feels like betting. The bank bonuses alone are worth ~$975 with no risk-taking involved; take those and leave the rest.</li>
-            <li>Anyone under 21 (18 in a few states for some products).</li>
-            <li>Anyone who would fund a deposit with a credit card cash advance or money earmarked for bills.</li>
-          </ul>
-        </div>
-        <div class="rule help-line">
-          <h3><svg class="icon" aria-hidden="true"><use href="#alert"/></svg> If betting stops being a spreadsheet</h3>
-          <p class="big">1-800-GAMBLER</p>
-          <p>Free, confidential, 24/7 — call or text. Every state also runs its own helpline. Using them is not a failure; it's the same discipline as everything else on this page.</p>
-        </div>
-        <div class="rule">
-          <h3>Protect the accounts</h3>
-          <ul>
-            <li>One account per person per bank promo. Duplicates = banned + funds seized.</li>
-            <li>Read the actual terms before depositing. This page summarizes; the provider's terms are the contract.</li>
-            <li>Bonuses expire. Bank bonuses run on deposit windows — <strong>25 to 90 days</strong> on this page. Claim, qualify, and calendar the deadline the day you open.</li>
-          </ul>
-        </div>
-        <div class="rule">
-          <h3>Track it like a business</h3>
-          <ul>
-            <li>One spreadsheet: provider, open date, requirement, deadline, bonus, date posted, close-after date.</li>
-            <li>Calendar every deadline the day you open the account — most lost bonuses are just missed windows.</li>
-            <li>Keep screenshots of offer terms. If a bonus doesn't post, support honors the screenshot, not your memory.</li>
-            <li>Set aside the tax slice as each bonus lands (see the tax notes on this page).</li>
-          </ul>
-        </div>
-      </div>
-
-      <h2 style="font-size:26px; font-weight:900; margin:40px 0 4px;">Straight answers</h2>
-      <details class="exp faq"><summary>Is this actually free money? <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></summary><div class="a">It's <strong>marketing money</strong>. Customer acquisition costs these companies hundreds of dollars per user, and bonuses are how they spend it. The value is real, but it comes with requirements, deadlines and taxes.</div></details>
-      <details class="exp faq"><summary>Will opening bank accounts hurt my credit? <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></summary><div class="a">Checking accounts use <strong>ChexSystems</strong>, not your credit score, and most don't even do a hard credit pull. Credit <em>cards</em> do hard pulls and count toward rules like Chase 5/24 — that's why the route on this page does banks first.</div></details>
-      <details class="exp faq"><summary>Does this site make money? <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></summary><div class="a">Only when you use a referral code and get your bonus too — referral earnings are disclosed on every code card above. There are no ads and no paid subscriptions. Optional email updates are only sent if you sign up. The state picker and route list stay in your browser.</div></details>
-
-      <div class="tax" id="taxes" style="margin-top:36px;">
-        <h2>Taxes, once more — because it's the part people skip</h2>
-        <p><strong>Bank bonus?</strong> Taxable interest, 1099-INT. <strong>Referral points paid to the referrer?</strong> Taxable, 1099-MISC. <strong>Credit card signup bonus?</strong> Generally a rebate, not taxed. When in doubt, the answer is "it's taxable" — plan for it and April is boring.</p>
       </div>
     </div>
   </section>
@@ -2083,7 +2020,7 @@ html, body{ overflow-x:clip; }
         <ul>
           <li><strong>Excluded from scoring:</strong> targeted-only offers, business cards and business banking, portal and cashback-site stacks, and statement credits valued at face — a credit counts only at what a typical holder would realistically use.</li>
           <li><strong>One winner per category.</strong> The category says what a card is best at; the S–D tier says how strong it is overall under the same weights.</li>
-          <li><strong>No issuer pays for placement</strong> — not for an award, a tier, a ranking or a position in the feed. Bank offers lead the feed because they pay real cash with no annual fee, not because anyone paid for the order.</li>
+          <li><strong>No issuer pays for placement</strong> — not for an award, a tier, a ranking or a position on this page. Bank offers lead the offer list because they pay real cash with no annual fee, not because anyone paid for the order.</li>
         </ul>
       </div>
 
@@ -2197,13 +2134,11 @@ html, body{ overflow-x:clip; }
         <a href="#methodology">Methodology</a>
         <a href="#disclosure-full">Disclosure</a>
         <a href="#corrections">Corrections</a>
-        <a href="#rules">Rules &amp; FAQ</a>
         <a href="#taxes">Taxes</a>
       </nav>
     </div>
     <div class="foot-legal">
       <p><strong style="color:var(--text-secondary);">SOVEREIGN</strong> — a free educational page on credit cards, points and bonus offers. Not financial, tax, or legal advice. Offers summarized from providers' published terms; amounts, deadlines and state availability change without notice and the provider's current terms always control.</p>
-      <p>Gambling problem? Call or text 1-800-GAMBLER. Only hunt bonuses with money you can afford to have sit in an account for a few weeks — never with rent money.</p>
     </div>
   </div>
 </footer>
@@ -2851,8 +2786,8 @@ var bottomTopBtn = document.getElementById('bottomTop');
 if(bottomTopBtn) bottomTopBtn.addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
 
 /* scrollspy — current section highlighted in gold in both navs, the bottom bar, and the jump bar */
-var spySections = ['offers','card-awards','comparison','updates','guides','route','playbook','states','codes','about','rules'];
-var spyNav = { offers:'offers', 'card-awards':'card-awards', comparison:'card-awards', updates:'updates', guides:'guides', route:'guides', playbook:'guides', states:'guides', rules:'guides', codes:'codes', about:'about' };
+var spySections = ['offers','card-awards','comparison','updates','guides','route','playbook','states','codes','about'];
+var spyNav = { offers:'offers', 'card-awards':'card-awards', comparison:'card-awards', updates:'updates', guides:'guides', route:'guides', playbook:'guides', states:'guides', codes:'codes', about:'about' };
 var spy = new IntersectionObserver(function(entries){
   entries.forEach(function(en){
     if(!en.isIntersecting) return;
@@ -2860,7 +2795,7 @@ var spy = new IntersectionObserver(function(entries){
     document.querySelectorAll('[data-nav]').forEach(function(a){
       a.classList.toggle('active', a.getAttribute('data-nav') === navId);
     });
-    var jv = en.target.id === 'taxes' ? 'rules' : en.target.id;
+    var jv = en.target.id;
     var js = document.getElementById('jumpSel');
     if(js && js.querySelector('option[value="' + jv + '"]')) js.value = jv;
   });
@@ -3147,7 +3082,7 @@ if(filterSel){
 /* ============================================================
    MOTION POLISH — (1) smooth expand/collapse for every <details>
    on the page: offer "Fees & the catch" views (.terms-view),
-   the FAQ / how-we-rate panels (details.exp), and the tax panel.
+   the how-we-rate panel (details.exp), and the tax panel.
    Native <details> snaps; here the toggle is intercepted and the
    panel height is animated with the Web Animations API on the
    spring curve (190ms close / 220ms open — inside the 240ms cap).
