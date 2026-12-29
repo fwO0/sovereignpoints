@@ -1,0 +1,80 @@
+/* SOVEREIGN subpages — same ivory theme, type, and gold as the home page. */
+:root{
+  color-scheme: only light;
+  --background:#FAF8F3; --surface:#FFFFFF; --surface-secondary:#F2EFE8;
+  --text-primary:#191A18; --text-secondary:#595C56; --text-muted:#666962;
+  --border-subtle:#DEDCD4; --border-control:#80817B;
+  --gold-decorative:#C6A15B; --gold-text:#7C5E10;
+  --header-h:72px;
+}
+*{ box-sizing:border-box; }
+html{ color-scheme: only light; background:var(--background); }
+body{
+  margin:0; background:var(--background); color:var(--text-primary);
+  font-family:Inter, system-ui, sans-serif; font-size:16px; line-height:1.5;
+}
+a{ color:var(--gold-text); }
+.wrap{ max-width:1080px; margin:0 auto; padding:0 20px; }
+.sitebar{
+  position:sticky; top:0; z-index:20; background:var(--background);
+  border-bottom:1px solid var(--border-subtle);
+}
+.sitebar .wrap{ display:flex; align-items:center; gap:16px; min-height:var(--header-h); }
+.brandmark{ display:flex; align-items:center; gap:10px; text-decoration:none; }
+.brandmark img.coin{ width:40px; height:40px; }
+.brandmark img.wm{ height:22px; width:auto; }
+.topnav{ display:flex; flex-wrap:wrap; gap:4px 8px; margin-left:auto; }
+.topnav a{
+  color:var(--text-secondary); text-decoration:none; font-size:14px; font-weight:500;
+  padding:10px 8px; min-height:44px; display:inline-flex; align-items:center;
+}
+.topnav a:hover, .topnav a[aria-current="page"]{ color:var(--text-primary); }
+.crumbs{ font-size:13px; color:var(--text-muted); margin:22px 0 8px; }
+.crumbs a{ color:var(--text-secondary); }
+h1, h2, h3{ font-family:"Newsreader", Georgia, serif; font-weight:500; letter-spacing:-.02em; }
+h1{ font-size:40px; line-height:1.1; margin:8px 0 12px; }
+h2{ font-size:28px; line-height:1.2; margin:36px 0 10px; }
+h3{ font-size:22px; margin:22px 0 8px; }
+.lede{ color:var(--text-secondary); max-width:68ch; }
+.review-hero{
+  display:grid; grid-template-columns:112px 1fr; gap:24px; align-items:center;
+  padding:8px 0 8px; 
+}
+.stamp-slot{ padding:8px; }
+.award-stamp{ width:96px; height:96px; display:block; }
+.rating{ font-variant-numeric:tabular-nums; font-weight:600; }
+.verdict{ font-family:"Newsreader", Georgia, serif; font-size:22px; line-height:1.35; margin:8px 0 0; }
+.glance, .card-grid, .two{
+  display:grid; gap:12px;
+}
+.glance{ grid-template-columns:repeat(2, minmax(0,1fr)); margin-top:18px; }
+.glance div, .panel, .review-card{
+  background:var(--surface); border:1px solid var(--border-subtle); border-radius:2px; padding:14px 16px;
+}
+.glance dt{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-muted); font-weight:600; }
+.glance dd{ margin:4px 0 0; }
+.card-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); margin-top:18px; }
+.review-card{ display:grid; grid-template-columns:112px 1fr; gap:16px; align-items:center; text-decoration:none; color:inherit; }
+.review-card h2{ font-size:24px; margin:0 0 6px; }
+.review-card p{ margin:0; color:var(--text-secondary); }
+ul{ padding-left:1.2em; }
+li{ margin:6px 0; }
+table{ width:100%; border-collapse:collapse; background:var(--surface); }
+th, td{ text-align:left; padding:10px 12px; border-bottom:1px solid var(--border-subtle); vertical-align:top; }
+th{ font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); }
+.note{ color:var(--text-secondary); font-size:14px; }
+.verified{ margin-top:28px; padding-top:16px; border-top:1px solid var(--border-subtle); color:var(--text-secondary); font-size:14px; }
+.sitefoot{ margin-top:56px; border-top:1px solid var(--border-subtle); padding:28px 0 40px; }
+.foot-grid{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:20px; }
+.foot-grid h2{ font-family:Inter, sans-serif; font-size:12px; letter-spacing:.12em; text-transform:uppercase; margin:0 0 8px; }
+.foot-grid a{ display:block; color:var(--text-secondary); text-decoration:none; padding:4px 0; }
+.btn{
+  display:inline-flex; align-items:center; min-height:44px; padding:10px 14px;
+  background:var(--text-primary); color:#fff; text-decoration:none; border-radius:4px; font-weight:600;
+}
+@media (max-width:720px){
+  h1{ font-size:32px; }
+  .review-hero, .review-card, .glance, .card-grid, .foot-grid{ grid-template-columns:1fr; }
+  .topnav{ width:100%; margin-left:0; }
+  .sitebar .wrap{ flex-wrap:wrap; padding-top:8px; padding-bottom:8px; }
+}
