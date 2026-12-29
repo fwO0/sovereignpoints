@@ -1208,6 +1208,86 @@ table.cmp tr.diff td{background:transparent}
 @media (max-width:640px){ .weights{ grid-template-columns:1fr; } }
 .weights div{ display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--border-subtle); font-size:15px; color:var(--text-secondary); }
 .weights div b{ color:var(--text-primary); font-weight:600; font-variant-numeric:tabular-nums; }
+
+/* ============================================================
+   MOTION POLISH PASS — spring micro-motion, implemented natively
+   (no libraries). Every duration sits in the 120–240ms budget on
+   a gentle spring curve. The prefers-reduced-motion block earlier
+   in this sheet collapses all CSS transitions/animations below
+   to ~0ms, and the motion script at the end of the page checks
+   the same media query before running any JS tween or WAAPI
+   animation, so reduced-motion visitors get instant state changes.
+   ============================================================ */
+:root{
+  --spring:cubic-bezier(0.34, 1.3, 0.64, 1);
+  --spring-soft:cubic-bezier(0.22, 1.2, 0.36, 1);
+  --motion-press:140ms;
+  --motion-ui:180ms;
+  --motion-panel:220ms;
+}
+/* (6) Buttons & controls — subtle press/hover feedback */
+.btn-gold,.btn-primary,.btn-outline,.btn-hero-primary,.btn-hero-secondary,
+.addroute,.copybtn,.refer-link,.route-pill,.icon-btn,.burger,
+.sheet-close,.sheet-remove,.cal-btn,#backTop,.follow-x{
+  transition:background-color var(--motion-ui) var(--ease),color var(--motion-ui) var(--ease),border-color var(--motion-ui) var(--ease),transform var(--motion-press) var(--spring),opacity var(--motion-ui) var(--ease);
+}
+.tabs button{
+  transition:background-color var(--motion-ui) var(--ease),color var(--motion-ui) var(--ease),border-color var(--motion-ui) var(--ease),transform var(--motion-press) var(--spring);
+}
+.btn-gold:active,.btn-primary:active,.btn-outline:active,.btn-hero-primary:active,.btn-hero-secondary:active,
+.addroute:active,.copybtn:active,.refer-link:active,.route-pill:active,.icon-btn:active,.burger:active,
+.sheet-close:active,.sheet-remove:active,.cal-btn:active,#backTop:active,.follow-x:active,.tabs button:active{
+  transform:scale(.97);
+}
+.btn-gold:hover,.btn-primary:hover,.addroute:hover,.copybtn:hover{ transform:translateY(-1px); }
+.btn-gold:hover:active,.btn-primary:hover:active,.addroute:hover:active,.copybtn:hover:active{ transform:scale(.97); }
+input,select,textarea{
+  transition:border-color var(--motion-ui) var(--ease),background-color var(--motion-ui) var(--ease);
+}
+summary{ transition:color var(--motion-ui) var(--ease); }
+details.exp > summary .icon,.tax summary .icon{ transition:transform var(--motion-ui) var(--spring); }
+.terms-view summary span:after{ transition:color var(--motion-ui) var(--ease); }
+/* (1) Expand/collapse — height is animated in JS; these support it */
+details.motion-animating{ overflow:hidden; }
+details.motion-closing > summary .icon{ transform:rotate(0deg) !important; }
+details.motion-closing.terms-view summary span:after{ content:'+'; }
+details.motion-closing.terms-view summary{ color:var(--text-primary); }
+/* (2) My Route — pill entrance, sheet entrance/exit, total emphasis */
+@keyframes sovereign-pill-in{ from{ opacity:0; transform:scale(.94) translateY(3px); } to{ opacity:1; transform:scale(1) translateY(0); } }
+.route-pill.show{ animation:sovereign-pill-in 200ms var(--spring); }
+.route-sheet{ transition:transform var(--motion-panel) var(--spring); }
+.sheet-overlay{ transition:opacity 200ms var(--ease); }
+@keyframes sovereign-fade-in{ from{ opacity:0; } to{ opacity:1; } }
+.sheet-overlay.open{ animation:sovereign-fade-in 180ms var(--ease); }
+@keyframes sovereign-sheet-item-in{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:translateY(0); } }
+.sheet-item{ animation:sovereign-sheet-item-in 180ms var(--spring-soft); }
+.sheet-total .t-val,.route-pill .mono,.bottombar .mono{ display:inline-block; }
+/* (3) Filter switch — newly shown rows settle in (JS adds WAAPI; this is the CSS fallback easing token) */
+.offers{ transition:opacity var(--motion-ui) var(--ease); }
+/* (4) Comparison toggle — rows/wrappers fade cleanly instead of snapping */
+.cmp-wrap,.cmp-mobile{ transition:opacity var(--motion-ui) var(--ease); }
+table.cmp tbody tr{ transition:opacity 150ms var(--ease),background-color var(--motion-ui) var(--ease); }
+.cmp-m-row{ transition:opacity 150ms var(--ease),background-color var(--motion-ui) var(--ease); }
+/* (5) Calculator — outputs carry a transform/opacity transition the JS pulse rides on */
+.calc-results .v{ transition:transform var(--motion-ui) var(--spring),opacity var(--motion-ui) var(--ease); will-change:auto; }
+.calc input{ transition:border-color var(--motion-ui) var(--ease),background-color var(--motion-ui) var(--ease),transform var(--motion-press) var(--spring); }
+/* Panels that used to snap open — search bar & mobile menu */
+@keyframes sovereign-panel-in{ from{ opacity:0; transform:translateY(-4px); } to{ opacity:1; transform:translateY(0); } }
+.searchbar.open,.mobile-menu.open{ animation:sovereign-panel-in 180ms var(--spring-soft); }
+/* State result cards arrive with the same settle as sheet items */
+@keyframes sovereign-card-in{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:translateY(0); } }
+.state-result:not([hidden]) .sr-card{ animation:sovereign-card-in 200ms var(--spring-soft); }
+.state-result:not([hidden]) .sr-card:nth-child(2){ animation-delay:30ms; animation-fill-mode:backwards; }
+#backTop.show{ animation:sovereign-pill-in 180ms var(--spring); }
+/* Reduced motion — re-asserted for everything introduced above */
+@media (prefers-reduced-motion: reduce){
+  .route-pill.show,.sheet-overlay.open,.sheet-item,.searchbar.open,.mobile-menu.open,
+  .state-result:not([hidden]) .sr-card,#backTop.show{ animation:none !important; }
+  .btn-gold:active,.btn-primary:active,.btn-outline:active,.btn-hero-primary:active,.btn-hero-secondary:active,
+  .addroute:active,.copybtn:active,.refer-link:active,.route-pill:active,.icon-btn:active,.burger:active,
+  .sheet-close:active,.sheet-remove:active,.cal-btn:active,#backTop:active,.follow-x:active,.tabs button:active,
+  .btn-gold:hover,.btn-primary:hover,.addroute:hover,.copybtn:hover{ transform:none !important; }
+}
 </style>
 </head>
 <body>
@@ -2161,13 +2241,37 @@ function routeTotal(){
   OFFERS.forEach(function(o){ if(routeSet[o.id]) total += o.cash; });
   return total;
 }
+function prefersReducedMotion(){ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+var _routePrevTotal = 0;
+function tweenRouteValue(el, from, to){
+  if(!el) return;
+  if(el._routeRaf) cancelAnimationFrame(el._routeRaf);
+  if(prefersReducedMotion() || from === to){ el.textContent = fmt(to); el._routeRaf = null; return; }
+  var start = null, dur = 200;
+  function step(ts){
+    if(!start) start = ts;
+    var t = Math.min((ts - start) / dur, 1);
+    var eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = fmt(Math.round(from + (to - from) * eased));
+    if(t < 1){ el._routeRaf = requestAnimationFrame(step); } else { el.textContent = fmt(to); el._routeRaf = null; }
+  }
+  el._routeRaf = requestAnimationFrame(step);
+}
 function updateRoute(){
   var total = routeTotal();
-  routeTotalEl.textContent = fmt(total);
-  var rtB = document.getElementById('routeTotalBottom');
-  if(rtB) rtB.textContent = fmt(total);
+  var from = _routePrevTotal;
+  _routePrevTotal = total;
+  var wasShown = routePill.classList.contains('show');
   routePill.classList.toggle('show', total > 0);
   renderSheet();
+  tweenRouteValue(routeTotalEl, from, total);
+  tweenRouteValue(document.getElementById('routeTotalBottom'), from, total);
+  tweenRouteValue(sheetTotalEl, from, total);
+  if(!wasShown && total > 0 && !prefersReducedMotion()){
+    [routeTotalEl, document.getElementById('routeTotalBottom')].forEach(function(el){
+      if(el && el.animate) el.animate([{ transform:'scale(1.12)' }, { transform:'scale(1)' }], { duration:180, easing:'cubic-bezier(0.34, 1.3, 0.64, 1)' });
+    });
+  }
 }
 grid.addEventListener('click', function(e){
   var t = e.target.closest('[data-toggle-offer]');
@@ -2183,6 +2287,9 @@ grid.addEventListener('click', function(e){
   var id = b.getAttribute('data-add');
   if(routeSet[id]){ delete routeSet[id]; } else { routeSet[id] = true; }
   syncRouteButtons(id);
+  if(!prefersReducedMotion() && b.animate){
+    b.animate([{ transform:'scale(.94)' }, { transform:'scale(1.03)' }, { transform:'scale(1)' }], { duration:200, easing:'cubic-bezier(0.34, 1.3, 0.64, 1)' });
+  }
   updateRoute();
 });
 
@@ -2221,6 +2328,7 @@ grid.addEventListener('click', function(e){
 var offerLimit = 6;
 var OFFER_PAGE = 6;
 var showMoreBtn = document.getElementById('showMoreOffers');
+var _lastAppliedFilter = null;
 function isMobileView(){ return window.matchMedia('(max-width: 860px)').matches; }
 function applyFilter(f, keepLimit){
   currentFilter = f;
@@ -2240,7 +2348,22 @@ function applyFilter(f, keepLimit){
   });
   var visible = isMobileView() ? Math.min(offerLimit, matching.length) : matching.length;
   document.querySelectorAll('.offer').forEach(function(card){ card.classList.add('hidden'); });
-  matching.slice(0, visible).forEach(function(card){ card.classList.remove('hidden'); });
+  var shownCards = matching.slice(0, visible);
+  shownCards.forEach(function(card){ card.classList.remove('hidden'); });
+  /* (3) Filter switch — cross-fade/slide the newly shown list subtly.
+     Only on an actual filter change (not first paint, resize, or
+     show-more), and never under reduced motion. Total settle ≤240ms. */
+  var filterChanged = _lastAppliedFilter !== null && _lastAppliedFilter !== f;
+  _lastAppliedFilter = f;
+  if(filterChanged && !prefersReducedMotion()){
+    if(grid.animate) grid.animate([{ opacity:.45 }, { opacity:1 }], { duration:200, easing:'cubic-bezier(0.22, 1, 0.36, 1)' });
+    shownCards.forEach(function(card, i){
+      if(card.animate) card.animate(
+        [{ opacity:0, transform:'translateY(7px)' }, { opacity:1, transform:'translateY(0)' }],
+        { duration:180, delay:Math.min(i * 16, 48), easing:'cubic-bezier(0.34, 1.3, 0.64, 1)', fill:'backwards' }
+      );
+    });
+  }
   filterCountEl.textContent = 'Showing ' + visible + ' of ' + matching.length + ' offers';
   if(showMoreBtn){
     var more = matching.length - visible;
@@ -2306,9 +2429,20 @@ sheetBody.addEventListener('click', function(e){
   var b = e.target.closest('[data-remove]');
   if(!b) return;
   var id = b.getAttribute('data-remove');
-  delete routeSet[id];
-  syncRouteButtons(id);
-  updateRoute();
+  var item = b.closest('.sheet-item');
+  function finishRemove(){
+    delete routeSet[id];
+    syncRouteButtons(id);
+    updateRoute();
+  }
+  if(!item || prefersReducedMotion() || !item.animate){ finishRemove(); return; }
+  var h = item.getBoundingClientRect().height;
+  item.style.overflow = 'hidden';
+  var anim = item.animate([
+    { opacity:'1', transform:'translateX(0)', height:h + 'px', marginTop:'0px', marginBottom:'0px', paddingTop:'12px', paddingBottom:'12px' },
+    { opacity:'0', transform:'translateX(10px)', height:'0px', marginTop:'0px', marginBottom:'0px', paddingTop:'0px', paddingBottom:'0px' }
+  ], { duration:190, easing:'cubic-bezier(0.34, 1.3, 0.64, 1)', fill:'forwards' });
+  if(anim.finished){ anim.finished.then(finishRemove).catch(finishRemove); } else { setTimeout(finishRemove, 200); }
 });
 function openSheet(){
   renderSheet();
@@ -2643,6 +2777,33 @@ if(filterSel){
   if(!ok) return;
   function num(id){ var v = parseFloat(els[id].value); return isNaN(v) || v < 0 ? 0 : v; }
   function money(v){ return '$' + v.toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 }); }
+  /* (5) Outputs transition between values: numbers tween over 180ms
+     and the changed figure gets a subtle spring pulse — never under
+     reduced motion, and the first paint is instant. */
+  var calcPrev = {};
+  var calcFirstRun = true;
+  function setCalcMoney(id, val){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var from = (id in calcPrev) ? calcPrev[id] : val;
+    calcPrev[id] = val;
+    if(el._calcRaf) cancelAnimationFrame(el._calcRaf);
+    if(calcFirstRun || window.matchMedia('(prefers-reduced-motion: reduce)').matches || from === val){
+      el.textContent = money(val); el._calcRaf = null; return;
+    }
+    if(el.animate){
+      el.animate([{ transform:'scale(1.045)', opacity:.65 }, { transform:'scale(1)', opacity:1 }], { duration:180, easing:'cubic-bezier(0.34, 1.3, 0.64, 1)' });
+    }
+    var start = null, dur = 180;
+    function step(ts){
+      if(!start) start = ts;
+      var t = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = money(from + (val - from) * eased);
+      if(t < 1){ el._calcRaf = requestAnimationFrame(step); } else { el.textContent = money(val); el._calcRaf = null; }
+    }
+    el._calcRaf = requestAnimationFrame(step);
+  }
   function run(){
     var bonus = num('ncBonus'), months = num('ncMonths'), fee = num('ncFee'),
         feeMonths = Math.min(num('ncFeeMonths'), months || num('ncFeeMonths')),
@@ -2650,11 +2811,12 @@ if(filterSel){
     var fees = fee * feeMonths;
     var tax = bonus * taxRate;
     var forgone = balance * (Math.pow(1 + apy, months / 12) - 1);
-    document.getElementById('ncFees').textContent = money(fees);
-    document.getElementById('ncTaxOut').textContent = money(tax);
-    document.getElementById('ncForgone').textContent = money(forgone);
-    document.getElementById('ncAfterFees').textContent = money(bonus - fees);
-    document.getElementById('ncNet').textContent = money(bonus - fees - tax - forgone);
+    setCalcMoney('ncFees', fees);
+    setCalcMoney('ncTaxOut', tax);
+    setCalcMoney('ncForgone', forgone);
+    setCalcMoney('ncAfterFees', bonus - fees);
+    setCalcMoney('ncNet', bonus - fees - tax - forgone);
+    calcFirstRun = false;
   }
   ids.forEach(function(id){ els[id].addEventListener('input', run); });
   run();
@@ -2682,10 +2844,37 @@ if(filterSel){
       var on = diffBtn.getAttribute('aria-pressed') === 'true';
       diffBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
       diffBtn.textContent = on ? 'Show differences only' : 'Show all attributes';
-      table.querySelectorAll('tbody tr').forEach(function(row){
-        row.style.display = (!on && row.getAttribute('data-diff') === '0') ? 'none' : '';
-      });
-      renderMobileCmp();
+      function applyDiffToggle(){
+        table.querySelectorAll('tbody tr').forEach(function(row){
+          row.style.display = (!on && row.getAttribute('data-diff') === '0') ? 'none' : '';
+        });
+        renderMobileCmp();
+        /* newly revealed rows settle in rather than snapping */
+        if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+          table.querySelectorAll('tbody tr').forEach(function(row, i){
+            if(row.style.display !== 'none' && row.animate){
+              row.animate([{ opacity:.35 }, { opacity:1 }], { duration:140, delay:Math.min(i * 12, 36), easing:'cubic-bezier(0.22, 1, 0.36, 1)', fill:'backwards' });
+            }
+          });
+          var ml = document.getElementById('cmpMobileList');
+          if(ml && ml.animate) ml.animate([{ opacity:.35, transform:'translateY(4px)' }, { opacity:1, transform:'translateY(0)' }], { duration:150, easing:'cubic-bezier(0.34, 1.3, 0.64, 1)', fill:'backwards' });
+        }
+      }
+      /* (4) Differences toggle — cross-fade the table out, swap rows, fade back.
+         90ms out + 150ms in keeps the whole transition inside 240ms. */
+      var wrap = table.closest ? table.closest('.cmp-wrap') : null;
+      var mobileBox = document.getElementById('cmpMobile');
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !wrap || !wrap.animate){ applyDiffToggle(); return; }
+      var targets = [wrap];
+      if(mobileBox) targets.push(mobileBox);
+      var outs = targets.map(function(el){ return el.animate([{ opacity:1 }, { opacity:.25 }], { duration:90, easing:'cubic-bezier(0.22, 1, 0.36, 1)', fill:'forwards' }); });
+      var first = outs[0];
+      function swapAndFadeIn(){
+        applyDiffToggle();
+        outs.forEach(function(a){ try { a.cancel(); } catch(e){} });
+        targets.forEach(function(el){ el.animate([{ opacity:.25 }, { opacity:1 }], { duration:150, easing:'cubic-bezier(0.22, 1, 0.36, 1)' }); });
+      }
+      if(first && first.finished){ first.finished.then(swapAndFadeIn).catch(swapAndFadeIn); } else { setTimeout(swapAndFadeIn, 95); }
     });
   }
   var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), function(th){ return th.textContent.trim(); }).slice(1);
@@ -2715,6 +2904,61 @@ if(filterSel){
     selB.addEventListener('change', renderMobileCmp);
     renderMobileCmp();
   }
+})();
+</script>
+<script>
+/* ============================================================
+   MOTION POLISH — (1) smooth expand/collapse for every <details>
+   on the page: offer "Fees & the catch" views (.terms-view),
+   the FAQ / how-we-rate panels (details.exp), and the tax panel.
+   Native <details> snaps; here the toggle is intercepted and the
+   panel height is animated with the Web Animations API on the
+   spring curve (190ms close / 220ms open — inside the 240ms cap).
+   Under prefers-reduced-motion the interception is skipped
+   entirely and the browser's instant native toggle applies.
+   Delegated on document, so panels rendered later (offer feed,
+   state results) are covered too.
+   ============================================================ */
+(function(){
+  document.addEventListener('click', function(e){
+    var summary = e.target && e.target.closest ? e.target.closest('summary') : null;
+    if(!summary) return;
+    var details = summary.parentNode;
+    if(!details || details.tagName !== 'DETAILS') return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if(!details.animate) return;
+    if(details._motionAnimating){ e.preventDefault(); return; }
+    e.preventDefault();
+    var isOpen = details.open;
+    var startH = details.getBoundingClientRect().height;
+    details._motionAnimating = true;
+    details.classList.add('motion-animating');
+    details.style.overflow = 'hidden';
+    var anim;
+    function cleanup(){
+      details.classList.remove('motion-animating', 'motion-closing');
+      details.style.overflow = '';
+      details._motionAnimating = false;
+    }
+    if(isOpen){
+      details.classList.add('motion-closing');
+      anim = details.animate(
+        [{ height:startH + 'px' }, { height:summary.offsetHeight + 'px' }],
+        { duration:190, easing:'cubic-bezier(0.34, 1.3, 0.64, 1)' }
+      );
+      anim.onfinish = function(){ details.open = false; cleanup(); };
+      anim.oncancel = function(){ details.open = false; cleanup(); };
+    } else {
+      details.open = true;
+      var targetH = details.getBoundingClientRect().height;
+      anim = details.animate(
+        [{ height:startH + 'px' }, { height:targetH + 'px' }],
+        { duration:220, easing:'cubic-bezier(0.34, 1.3, 0.64, 1)' }
+      );
+      anim.onfinish = cleanup;
+      anim.oncancel = cleanup;
+    }
+  });
 })();
 </script>
 </body>
