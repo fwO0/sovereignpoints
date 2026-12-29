@@ -1524,6 +1524,11 @@ html, body{ overflow-x:clip; }
   header.sitebar{ position:sticky; top:0; }
   .bottombar{ position:sticky; bottom:0; }
 }
+.offer-card-art{
+  display:block; width:118px; height:auto; object-fit:contain;
+  border-radius:8px; margin:0 0 10px;
+  box-shadow:0 6px 14px rgba(40, 30, 14, 0.16);
+}
 
 </style>
 </head>
@@ -2351,6 +2356,16 @@ var routePill = document.getElementById('routePill');
 var filterCountEl = document.getElementById('filterCount');
 
 function fmt(n){ return '$' + n.toLocaleString('en-US'); }
+var CARD_ART = {
+  amexgold: ['/img/card-amex-gold.webp', 'American Express Gold card', 480, 304],
+  vx: ['/img/card-capital-one-venture-x.webp', 'Capital One Venture X card', 300, 189],
+  discover: ['/img/card-discover-it.webp', 'Discover it Cash Back card', 401, 254],
+  savor: ['/img/card-capital-one-savor.webp', 'Capital One Savor card', 450, 282],
+  csp: ['/img/card-chase-sapphire-preferred.webp', 'Chase Sapphire Preferred card', 358, 224],
+  cfu: ['/img/card-chase-freedom-unlimited.webp', 'Chase Freedom Unlimited card', 289, 181],
+  wfac: ['/img/card-wells-fargo-active-cash.webp', 'Wells Fargo Active Cash card', 427, 270],
+  citi: ['/img/card-citi-double-cash.webp', 'Citi Double Cash card', 306, 192]
+};
 function renderOffers(){
   /* Feed order: bank bonuses lead — real cash, easier to qualify for,
      no annual fee. Within banks: highest straightforward value and
@@ -2384,7 +2399,7 @@ function renderOffers(){
     var disclosure = /<a /.test(o.avail) ? '<span>Referral link — the referrer may earn a bonus, disclosed on the linked section. The issuer&rsquo;s terms control.</span>' : '';
     return '<article class="offer" id="offer-'+o.id+'" data-cat="'+o.cat+'">' +
       '<div class="offer-grid">' +
-      '<div class="offer-id"><div class="offer-meta-line"><span class="offer-issuer">'+o.brand+'</span><span class="offer-kind">'+o.kind+'</span>' + (o.tier ? '<span class="tier tier-'+o.tier+'" title="Tier '+o.tier+' — see Card Awards">'+o.tier+'</span>' : '') + '</div>' +
+      '<div class="offer-id">' + (CARD_ART[o.id] ? '<img class="offer-card-art" src="'+CARD_ART[o.id][0]+'" width="'+CARD_ART[o.id][2]+'" height="'+CARD_ART[o.id][3]+'" alt="'+CARD_ART[o.id][1]+'" />' : '') + '<div class="offer-meta-line"><span class="offer-issuer">'+o.brand+'</span><span class="offer-kind">'+o.kind+'</span>' + (o.tier ? '<span class="tier tier-'+o.tier+'" title="Tier '+o.tier+' — see Card Awards">'+o.tier+'</span>' : '') + '</div>' +
       '<h3 class="offer-title">'+o.headline+'</h3>' +
       '<div class="offer-reward-inline"><span class="ori-value">'+amt+'</span> <span class="ori-unit">'+o.amtLbl+'</span>' + netLine + '</div>' +
       '<p class="offer-headline">'+o.what+'</p>' + badgeRow + '</div>' +

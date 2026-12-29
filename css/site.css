@@ -50,11 +50,20 @@ h2{ font-size:28px; line-height:1.2; margin:36px 0 10px; }
 h3{ font-size:22px; margin:22px 0 8px; }
 .lede{ color:var(--text-secondary); max-width:68ch; }
 .review-hero{
-  display:grid; grid-template-columns:112px 1fr; gap:24px; align-items:center;
-  padding:8px 0 8px; 
+  display:grid; grid-template-columns:auto minmax(0,1fr); gap:28px; align-items:center;
+  padding:8px 0 8px;
 }
-.stamp-slot{ padding:8px; }
-.award-stamp{ width:96px; height:96px; display:block; }
+.review-art{ display:flex; align-items:flex-end; gap:12px; }
+.card-art, .card-thumb{
+  display:block; height:auto; object-fit:contain; background:transparent;
+  border-radius:14px;
+  box-shadow:0 14px 28px rgba(42, 32, 16, 0.16);
+}
+.card-art{ width:300px; }
+.card-thumb{ width:132px; border-radius:10px; box-shadow:0 8px 16px rgba(42, 32, 16, 0.14); }
+.review-card-media{ display:flex; align-items:flex-end; gap:10px; }
+.stamp-slot{ padding:0; }
+.award-stamp{ width:96px; height:96px; display:block; flex:none; }
 .sovereign-rating{
   display:inline-flex; align-items:baseline; gap:8px; margin:8px 0 0;
   color:var(--gold-text); font-size:13px; letter-spacing:.08em; text-transform:uppercase; font-weight:600;
@@ -74,7 +83,7 @@ h3{ font-size:22px; margin:22px 0 8px; }
 .glance dt{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-muted); font-weight:600; }
 .glance dd{ margin:4px 0 0; }
 .card-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); margin-top:18px; }
-.review-card{ display:grid; grid-template-columns:112px 1fr; gap:16px; align-items:center; text-decoration:none; color:inherit; }
+.review-card{ display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center; text-decoration:none; color:inherit; }
 .review-card h2{ font-size:24px; margin:0 0 6px; }
 .review-card p{ margin:0; color:var(--text-secondary); }
 ul{ padding-left:1.2em; }
@@ -95,6 +104,10 @@ th{ font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--
 @media (max-width:839px){
   h1{ font-size:32px; }
   .review-hero, .review-card, .glance, .card-grid, .foot-grid{ grid-template-columns:1fr; }
+  .review-art{ flex-direction:column; align-items:stretch; width:min(100%, 340px); }
+  .card-art{ width:100%; }
+  .review-art .award-stamp{ align-self:flex-end; margin-top:8px; }
+  .card-thumb{ width:148px; }
   .topnav{ display:none; }
   .burger{ display:block; }
   .sitebar .wrap{ flex-wrap:nowrap; }
