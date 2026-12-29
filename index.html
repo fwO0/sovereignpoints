@@ -878,7 +878,7 @@ nav.topnav a{font-size:13px;color:var(--text-primary);padding:12px}
 @media(min-width:840px){
 .offer-grid{grid-template-columns: minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.55fr) minmax(152px,.8fr)}
 .offer-id{grid-column:1}.offer-reward{grid-column:2}.offer-cond{grid-column:3}.offer-act{grid-column:4}
-.offer-reward{padding-left:24px;border-left:var(--hair)}
+.offer-reward{padding-left:24px}
 .offer{padding-bottom:8px}
 }
 /* The notice and action share the baseline of each listing. */
@@ -950,8 +950,8 @@ table.cmp tbody th.attr{color:var(--text-primary);font-weight:500}
 .step p,.step li,.award-card p,.rule p,.rule li,.code-card p{font-weight:400;line-height:1.6}
 .step .n,.route-row .wk{letter-spacing:.12em;font-size:11px}
 .mathbox,.codebox,.calc-results,.tax,.help-line{border-radius:2px}
-.mathbox{border-left:2px solid var(--gold-decorative);padding:16px}
-.tax{margin-top:40px;padding:24px;border:var(--hair);border-left:3px solid var(--gold-decorative)}
+.mathbox{padding:16px}
+.tax{margin-top:40px;padding:24px;border:var(--hair)}
 .tax h2{font:500 26px/1.2 var(--serif)}
 .calc,.statebox{background:var(--surface);padding:clamp(16px,3vw,40px);border:var(--hair);border-radius:2px}
 .calc input,.state-controls select,.codebox,.rule,.step,.code-card,.calc,.statebox,.cmp-mobile,.cmp-m-vals>*{min-width:0;max-width:100%}
@@ -1288,6 +1288,28 @@ table.cmp tbody tr{ transition:opacity 150ms var(--ease),background-color var(--
   .sheet-close:active,.sheet-remove:active,.cal-btn:active,#backTop:active,.follow-x:active,.tabs button:active,
   .btn-gold:hover,.btn-primary:hover,.addroute:hover,.copybtn:hover{ transform:none !important; }
 }
+
+/* ============================================================
+   ANTI-SLOP PASS — full-row hit targets. Where a row or card
+   carries a single action, the whole row is the hit target,
+   not just a small link, button or chevron inside it:
+   • Offer rows — the "Fees & the catch" <summary> is an explicit
+     full-width, 48px-tall row, and the row's header zones (id /
+     reward / conditions, which contain no controls of their own)
+     forward pointer clicks to that summary (see the grid click
+     handler in the script). The summary stays the one keyboard
+     and screen-reader control; the action column (My Route,
+     Official terms, calendar, disclosure) is never swallowed.
+   • Award cards — each card's only action is its "View full
+     offer" link, so the link is stretched over the whole card;
+     focus is shown on the card itself via :focus-within.
+   ============================================================ */
+.terms-view summary{ width:100%; min-height:48px; padding:12px 0; }
+.offer-id, .offer-reward, .offer-cond{ cursor:pointer; }
+.award-card{ position:relative; }
+.award-card .view-offer::after{ content:""; position:absolute; inset:0; }
+.award-card:focus-within{ outline:2px solid var(--focus); outline-offset:2px; }
+.award-card .view-offer:focus-visible{ outline:none; }
 </style>
 </head>
 <body>
@@ -2321,6 +2343,22 @@ grid.addEventListener('click', function(e){
   var old = c.innerHTML;
   c.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#check"/></svg>Calendar file saved';
   setTimeout(function(){ c.innerHTML = old; }, 2200);
+});
+
+/* Full-row expand for offer rows — a pointer click anywhere in the
+   row's header zones (identity / reward / conditions, none of which
+   contain their own controls) toggles the row's "Fees & the catch"
+   panel by activating its <summary>. Clicks on real controls (My
+   Route, Official terms, calendar, disclosure links, the summary
+   itself) are left untouched, and keyboard / screen-reader users
+   keep the summary as the single native control. */
+grid.addEventListener('click', function(e){
+  if(e.target.closest('[data-add],[data-cal],a,button,summary,details,input,select,textarea,label')) return;
+  var zone = e.target.closest('.offer-id,.offer-reward,.offer-cond');
+  if(!zone) return;
+  var card = zone.closest('.offer');
+  var sum = card ? card.querySelector('.terms-view > summary') : null;
+  if(sum) sum.click();
 });
 
 /* filter tabs — preserves route state; shows match count; active state is gold underline + check icon + aria-pressed.
