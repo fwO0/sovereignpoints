@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="only light" />
+<meta name="supported-color-schemes" content="light" />
 <title>SOVEREIGN — The art of being rewarded.</title>
 <meta name="description" content="Latest credit card, points and bank bonus offers, the 2026 Credit Card Awards, and what changed — checked against issuer terms." />
 <link rel="canonical" href="https://sovereignpoints.com/" />
@@ -85,7 +86,7 @@
      Light mode is forced: there is no dark theme, no appearance toggle,
      and no system-dark path. */
   :root{
-    color-scheme:light;
+    color-scheme: only light;
     --background:#FAF8F3; --surface:#FFFFFF; --surface-secondary:#F2EFE8; --surface-hover:#F5F2EB;
     --text-primary:#191A18; --text-secondary:#595C56; --text-muted:#666962;
     --border-subtle:#DEDCD4; --border-control:#80817B;
@@ -104,7 +105,7 @@
     --award-gold:#E6C877; --award-antique:#D6BA7D; --award-bronze:#BCA678; --award-pewter:#B2A68F; --award-black:#12120E; --award-ivory:#F4DEB0;
   }
   *{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
+  html{ scroll-behavior:smooth; color-scheme: only light; background:var(--background); }
   body{
     margin:0; background:var(--background); color:var(--text-primary);
     font-family:"Inter", system-ui, sans-serif; font-size:16px; line-height:1.5;
