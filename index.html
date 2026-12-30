@@ -1627,6 +1627,7 @@ html, body{ overflow-x:clip; }
     <div class="scenes">
       <span id="sceneName" aria-live="off"></span>
       <button type="button" id="scenePlay" aria-label="Pause slideshow">
+        <svg class="scene-clock" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="21" pathLength="1"/></svg>
         <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg>
       </button>
       <button type="button" aria-label="Previous destination"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
@@ -1665,7 +1666,7 @@ html, body{ overflow-x:clip; }
       <section id="cashChart" hidden aria-label="Cash offer comparison"></section>
       <div class="offers" id="offerGrid"></div>
       <div class="show-more-wrap"><button type="button" class="btn-outline" id="showMoreOffers" hidden>Show more offers</button></div>
-      <p class="checked-note" style="margin-top:14px;">Tap “+ My Route” on anything you'd actually do — the running total at the top is your realistic stack of <strong>estimated converted value</strong>, not the advertised bonus total.</p>
+      <p class="checked-note" style="margin-top:14px;">Select “+ My Route” to see the combined <strong>estimated cash value</strong> of your offers. Check eligibility and fees before applying.</p>
     </div>
   </section>
 
@@ -2111,7 +2112,7 @@ html, body{ overflow-x:clip; }
       <h2 class="closing-head">New offers, posted as they&rsquo;re checked.</h2>
       <div class="closing-row">
         <a class="btn-primary" href="https://x.com/SovereignPoints" target="_blank" rel="noopener">Follow @SovereignPoints on X <svg class="icon" style="width:16px;height:16px" aria-hidden="true"><use href="#external"/></svg></a>
-        <p class="closing-note">Offer updates and corrections, posted to X as they are verified. You can also ask for the same notes by email.</p>
+        <p class="closing-note">Offer updates and corrections, posted to X as they are verified.</p>
       </div>
       <div class="signup-card signup-card-close">
         <div class="signup-copy">
@@ -2566,9 +2567,9 @@ var compareCash = document.getElementById('compareCash');
 compareCash.onclick = function(){
   cashChart.hidden = !cashChart.hidden;
   compareCash.setAttribute('aria-expanded', String(!cashChart.hidden));
-  if(!cashChart.hidden) drawCashChart();
+  if(!cashChart.hidden) drawCashChart(true);
 };
-function drawCashChart(){
+function drawCashChart(animate){
   var entries = OFFERS.filter(o => o.cash > 0 && matchesSearch(document.getElementById('offer-' + o.id)) && (currentFilter === 'all' || currentFilter === o.cat))
     .sort((a,b) => b.cash - a.cash);
   cashChart.innerHTML = '<h3>Estimated cash value</h3><p>Assumes you meet all requirements, including the highest deposit tier. Excludes points and miles. Select an offer for terms.</p>';
@@ -2592,6 +2593,12 @@ function drawCashChart(){
     };
     cashChart.appendChild(link);
   });
+  if(animate && !prefersReducedMotion()){
+    cashChart.querySelectorAll('.value-track i').forEach(function(bar, index){
+      if(bar.animate) bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
+        {duration:380, delay:index * 16, easing:'ease-out', fill:'backwards'});
+    });
+  }
 }
 function applyFilter(f, keepLimit){
   currentFilter = f;
@@ -2627,7 +2634,7 @@ function applyFilter(f, keepLimit){
     });
   }
   filterCountEl.textContent = matching.length ? 'Showing ' + visible + ' of ' + matching.length : 'No matching offers';
-  if(!cashChart.hidden) drawCashChart();
+  if(!cashChart.hidden) drawCashChart(filterChanged);
   if(showMoreBtn){
     var more = matching.length - visible;
     showMoreBtn.hidden = more <= 0;
@@ -2935,11 +2942,17 @@ var ACTIVE_EDITION = 'amalfi';
   var motion = matchMedia('(prefers-reduced-motion: reduce)');
   var playing = !motion.matches;
   var visible = false;
-  var timer, request = 0;
+  var clock = toggle.querySelector('circle');
+  var interval = 7000;
+  var timer, progress, request = 0;
   function schedule(){
     clearTimeout(timer);
+    if(progress) progress.cancel();
     if(playing && visible && !document.hidden){
-      timer = setTimeout(function(){ advance(1); }, 7000);
+      timer = setTimeout(function(){ advance(1); }, interval);
+      if(!motion.matches && clock.animate){
+        progress = clock.animate([{strokeDashoffset:'1'}, {strokeDashoffset:'0'}], interval);
+      }
     }
   }
   function setPlaying(on){
@@ -2992,6 +3005,22 @@ var ACTIVE_EDITION = 'amalfi';
   hero.querySelectorAll('.scenes button:not(#scenePlay)').forEach(function(button,i){
     button.onclick = function(){ advance(i ? 1 : -1); };
   });
+  // Ignore multi-touch, edge navigation, taps on controls and vertical scrolling.
+  var startTouch;
+  hero.addEventListener('touchstart', function(event){
+    startTouch = event.touches.length === 1 && !event.target.closest('a,button')
+      ? event.touches[0] : null;
+  }, {passive:true});
+  hero.addEventListener('touchcancel', function(){ startTouch = null; });
+  hero.addEventListener('touchend', function(event){
+    var start = startTouch;
+    startTouch = null;
+    if(!start || start.clientX < 24 || start.clientX > innerWidth - 24) return;
+    var end = event.changedTouches[0];
+    var dx = end.clientX - start.clientX;
+    var dy = end.clientY - start.clientY;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 2) advance(dx < 0 ? 1 : -1);
+  }, {passive:true});
   setPlaying(playing);
   motion.addEventListener('change', function(){ if(motion.matches) setPlaying(false); });
   document.addEventListener('visibilitychange', schedule);
@@ -3166,8 +3195,13 @@ if(menuSearch){
       [selA,selB].forEach(function(sel){
         var img = artwork[sel.selectedIndex].cloneNode();
         var old = sel.parentNode.querySelector('img');
+        if(old && old.src === img.src) return;
         if(old) old.remove();
         sel.after(img);
+        if(old && !prefersReducedMotion() && img.animate){
+          img.animate([{opacity:.35, transform:'translateY(6px)'}, {opacity:1, transform:'none'}],
+            {duration:240, easing:'ease-out'});
+        }
       });
       var a = parseInt(selA.value, 10), b = parseInt(selB.value, 10);
       var showDiffOnly = diffBtn && diffBtn.getAttribute('aria-pressed') === 'true';
@@ -3251,7 +3285,7 @@ if(menuSearch){
    Set SOVEREIGN_SIGNUP.endpoint before publishing if a list is connected.
    Buttondown: provider "buttondown", endpoint "https://buttondown.com/api/emails/embed-subscribe/USERNAME"
    Kit:        provider "kit",        endpoint "https://app.kit.com/forms/FORM_ID/subscriptions"
-   Leave endpoint empty to keep the form visible without sending anything. */
+   Leave endpoint empty to hide signup and keep the existing X updates link. */
 window.SOVEREIGN_SIGNUP = window.SOVEREIGN_SIGNUP || {
   provider: "buttondown",
   endpoint: ""
@@ -3260,6 +3294,12 @@ window.SOVEREIGN_SIGNUP = window.SOVEREIGN_SIGNUP || {
   var cfg = window.SOVEREIGN_SIGNUP || {};
   var endpoint = (cfg.endpoint || "").trim();
   var provider = (cfg.provider || "buttondown").toLowerCase();
+  if(!endpoint){
+    document.querySelectorAll('#signup, .signup-card-close, [data-nav="signup"]').forEach(function(el){
+      el.hidden = true;
+    });
+    return;
+  }
   function emailFieldName(){
     return provider === "kit" ? "email_address" : "email";
   }
@@ -3289,11 +3329,6 @@ window.SOVEREIGN_SIGNUP = window.SOVEREIGN_SIGNUP || {
         e.preventDefault();
         setStatus(form, "Enter a valid email address.", true);
         if(input) input.focus();
-        return;
-      }
-      if(!endpoint){
-        e.preventDefault();
-        setStatus(form, "Email signup is not connected yet. Follow @SovereignPoints on X for updates.", true);
         return;
       }
       setStatus(form, "Submitting…", false);

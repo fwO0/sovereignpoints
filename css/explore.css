@@ -168,3 +168,18 @@
 @media(min-width:840px){
   .awards-wrap:not(.show-pair) #cmpDiffBtn{display:none}
 }
+
+#scenePlay{position:relative}
+#scenePlay .scene-clock{
+  position:absolute;inset:-1px;width:44px;height:44px;transform:rotate(-90deg);
+  stroke:#ffe2a6;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;
+}
+#cashChart .value-track i{transform-origin:left}
+#signup[hidden],.signup-card-close[hidden],[data-nav="signup"][hidden]{display:none!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .award-art{transition:transform .24s ease-out,box-shadow .24s ease-out}
+  .award-card:is(:hover,:focus-within) .award-art{
+    transform:translateY(-4px) rotate(-2deg);
+    box-shadow:0 9px 16px #30250f20;
+  }
+}

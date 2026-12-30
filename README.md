@@ -15,7 +15,7 @@ window.SOVEREIGN_SIGNUP = window.SOVEREIGN_SIGNUP || {
 };
 ```
 
-Leave `endpoint` empty to keep the forms visible. Submitting then shows that signup is not connected yet, and points readers to [@SovereignPoints](https://x.com/SovereignPoints). It does not pretend a subscription succeeded.
+Leave `endpoint` empty to hide both email signup forms and the email navigation link. The existing [@SovereignPoints](https://x.com/SovereignPoints) link stays available for updates.
 
 ### Buttondown
 
