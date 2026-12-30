@@ -25,4 +25,6 @@
   <url><loc>https://sovereignpoints.com/legal/advertiser-disclosure/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://sovereignpoints.com/legal/privacy/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://sovereignpoints.com/legal/terms/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://sovereignpoints.com/bank-bonuses/expiring-soon/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sovereignpoints.com/bank-bonuses/chase-direct-deposit-rules/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
