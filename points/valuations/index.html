@@ -20,6 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/css/site.css" />
+<link rel="stylesheet" href="/css/explore.css" />
+<script defer src="/js/valuations.js"></script>
 </head>
 <body>
 <header class="sitebar"><div class="wrap">
@@ -34,14 +36,21 @@
 <p class="crumbs"><a href="/">Home</a> / Points / Valuations</p>
 <h1>Points valuations</h1>
 <p class="lede">These are SOVEREIGN’s working values. They are editorial estimates, not issuer cash-out rates, except where an issuer states a cash value.</p>
-<table>
+<section class="point-tool" aria-labelledby="pointTitle" hidden>
+  <h2 id="pointTitle">What are your points worth?</h2>
+  <p>Compare the same balance across programs. Each bar uses a scale of 0 to 2 cents per point. The striped area shows the range of transfer estimates.</p>
+  <label for="balance">Points balance</label>
+  <input id="balance" type="number" min="0" max="999999999" step="1" value="50000" inputmode="numeric" required />
+  <div id="estimates" aria-live="polite" aria-atomic="true"></div>
+</section>
+<table class="valuation-table">
 <thead><tr><th>Currency</th><th>Cash floor</th><th>Transfer estimate</th></tr></thead>
 <tbody>
-<tr><td>Chase Ultimate Rewards</td><td>1¢</td><td>About 2¢</td></tr>
-<tr><td>American Express Membership Rewards</td><td>1¢</td><td>1.5–2¢</td></tr>
-<tr><td>Capital One miles</td><td>1¢, matching Capital One’s $100 value for 10,000 miles</td><td>No single transfer value is published here</td></tr>
-<tr><td>Citi ThankYou, cash cards</td><td>1¢, matching Citi’s $100 value for 10,000 Double Cash points</td><td>Transfers depend on an eligible premium card</td></tr>
-<tr><td>Bilt and Wells Fargo points</td><td>No SOVEREIGN cash floor published</td><td>Confirm in the rewards account</td></tr>
+<tr><td data-label="Currency">Chase Ultimate Rewards</td><td data-label="Cash floor">1¢</td><td data-label="Transfer estimate">About 2¢</td></tr>
+<tr><td data-label="Currency">American Express Membership Rewards</td><td data-label="Cash floor">1¢</td><td data-label="Transfer estimate">1.5–2¢</td></tr>
+<tr><td data-label="Currency">Capital One miles</td><td data-label="Cash floor">1¢, matching Capital One’s $100 value for 10,000 miles</td><td data-label="Transfer estimate">No single transfer value is published here</td></tr>
+<tr><td data-label="Currency">Citi ThankYou, cash cards</td><td data-label="Cash floor">1¢, matching Citi’s $100 value for 10,000 Double Cash points</td><td data-label="Transfer estimate">Transfers depend on an eligible premium card</td></tr>
+<tr><td data-label="Currency">Bilt and Wells Fargo points</td><td data-label="Cash floor">No SOVEREIGN cash floor published</td><td data-label="Transfer estimate">Confirm in the rewards account</td></tr>
 </tbody>
 </table>
 <p class="verified">Last verified December 29, 2026.</p>

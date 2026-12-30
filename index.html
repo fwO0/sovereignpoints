@@ -1531,6 +1531,7 @@ html, body{ overflow-x:clip; }
 }
 
 </style>
+<link rel="stylesheet" href="/css/explore.css" />
 </head>
 <body>
 <!-- Sharp Line icon sprite — inlined so icons render without any external file fetch (the live domain serves index.html on its own; an external sprite 404 left icon-only controls as empty boxes). -->
@@ -1623,6 +1624,11 @@ html, body{ overflow-x:clip; }
   <section class="hero" id="hero" data-edition="amalfi" aria-label="SOVEREIGN — seasonal panorama">
     <picture id="heroPicture"><source media="(max-width:599px)" srcset="/img/f6f1c86d8557.webp" /><img class="hero-img" id="heroImg" alt="" src="/img/be9a646405ed.webp" srcset="/img/29e50f490d54.webp 1200w, /img/be9a646405ed.webp 1800w, /img/57ae16b707aa.webp 2172w" sizes="100vw" fetchpriority="high" /></picture>
     <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="scenes">
+      <span id="sceneName" aria-live="polite"></span>
+      <button type="button" aria-label="Previous destination"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
+      <button type="button" aria-label="Next destination"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
     <div class="hero-inner">
       <div class="hero-copy">
         <h1>The art of being<br /><em>rewarded.</em></h1>
@@ -1639,20 +1645,21 @@ html, body{ overflow-x:clip; }
   <section id="offers" class="chapter alt">
     <div class="wrap">
       <div class="sec-head"><p class="chap-eyebrow">The index</p><div class="sec-head-row"><h2>Latest offers</h2><a class="sec-action text-link" href="#card-awards">2026 Awards <svg class="icon" style="width:15px;height:15px" aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
-      <p class="dateline" id="dateline"><b id="datelineCount">16 active offers</b> · All amounts verified against issuer terms, except where marked <b>Unverified</b> · Confirm on the provider&rsquo;s page before you act.</p>
-      <p class="dateline" style="margin-top:6px;">Every offer here is current. If one ends or can&rsquo;t be verified, it comes off.</p>
+      <p class="dateline" id="dateline"><b id="datelineCount"></b> · Checked against issuer terms unless marked <b>Unverified</b>. Confirm with the provider before applying.</p>
       <p class="back-awards" id="backAwards"><a class="text-link" href="#card-awards"><svg class="icon" style="width:16px;height:16px" aria-hidden="true"><use href="#arrow-left"/></svg> Back to 2026 Awards</a></p>
-      <div class="tabs" role="group" aria-label="Filter offers by type">
-        <button type="button" data-filter="all" aria-pressed="true">Everything</button>
-        <button type="button" data-filter="card" aria-pressed="false">Credit Cards</button>
-        <button type="button" data-filter="bank" aria-pressed="false">Banks</button>
+      <div class="offer-tools">
+        <div class="tabs" role="group" aria-label="Filter offers by type">
+          <button type="button" data-filter="all">All offers</button>
+          <button type="button" data-filter="card">Credit cards</button>
+          <button type="button" data-filter="bank">Banks</button>
+        </div>
+        <p class="filter-count" id="filterCount" aria-live="polite"></p>
+        <button type="button" id="compareCash" aria-controls="cashChart" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 16V9 M9 16V2 M15 16V6"/></svg>
+          Compare cash <span aria-hidden="true"></span>
+        </button>
       </div>
-      <select id="filterSel" class="filter-select" aria-label="Filter offers by type">
-        <option value="all">Everything</option>
-        <option value="card">Credit Cards</option>
-        <option value="bank">Banks</option>
-      </select>
-      <p class="filter-count" id="filterCount" aria-live="polite"></p>
+      <section id="cashChart" hidden aria-label="Cash offer comparison"></section>
       <div class="offers" id="offerGrid"></div>
       <div class="show-more-wrap"><button type="button" class="btn-outline" id="showMoreOffers" hidden>Show more offers</button></div>
       <p class="checked-note" style="margin-top:14px;">Tap “+ My Route” on anything you'd actually do — the running total at the top is your realistic stack of <strong>estimated converted value</strong>, not the advertised bonus total.</p>
@@ -1798,6 +1805,7 @@ html, body{ overflow-x:clip; }
       <div class="sec-head cmp-head"><p class="chap-eyebrow">Awards comparison</p><div class="sec-head-row"><h2>Compare the winners</h2><a class="sec-action text-link" href="#offers">View latest offers <svg class="icon" style="width:15px;height:15px" aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
       <p class="sec-sub">The same award cards, side by side. Discover it® Student is a category winner and is listed with the awards above.</p>
 <div class="cmp-tools">
+          <button type="button" class="btn-outline" id="pairMode" aria-pressed="false">Compare two cards</button>
           <button type="button" class="btn-outline" id="cmpDiffBtn" aria-pressed="false">Show differences only</button>
           <span class="checked-note">Category winners follow the published criteria below.</span>
         </div>
@@ -2394,8 +2402,8 @@ function renderOffers(){
     else if(isReferral) badges += '';
     var badgeRow = badges ? '<div class="offer-badges" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">'+badges+'</div>' : '';
     var netLine = o.cash > 0
-      ? '<p class="offer-net">Estimated net cash value <strong>' + fmt(o.cash) + '</strong> — assumes the stated requirements are met in full.</p>'
-      : (o.cat === 'card' ? '<p class="offer-net">Points value varies by redemption — not a cash estimate.</p>' : '');
+      ? '<p class="offer-net">Estimated value if you meet all requirements.</p>'
+      : (o.cat === 'card' ? '<p class="offer-net">Value varies by redemption. <a href="/points/valuations/">Estimate points value</a></p>' : '');
     var disclosure = /<a /.test(o.avail) ? '<span>Referral link — the referrer may earn a bonus, disclosed on the linked section. The issuer&rsquo;s terms control.</span>' : '';
     return '<article class="offer" id="offer-'+o.id+'" data-cat="'+o.cat+'">' +
       '<div class="offer-grid">' +
@@ -2406,7 +2414,7 @@ function renderOffers(){
       '<div class="offer-reward"><div class="amt">'+amt+'</div><div class="amt-lbl">'+o.amtLbl+'</div>' + netLine + '</div>' +
       '<div class="offer-cond"><dl>' +
       '<div><dt>Requirement</dt><dd>'+o.qualify+'</dd></div>' +
-      '</dl></div><details class="terms-view"><summary>Fees &amp; the catch \u00B7 Cash it out <span aria-hidden="true"></span></summary><dl><div><dt>Fees &amp; the catch</dt><dd>'+o.catch+'</dd></div>' +
+      '</dl></div><details class="terms-view"><summary>Fees &amp; the catch \u00B7 Cash it out <span aria-hidden="true"></span></summary><dl><div class="mobile-terms"><dt>Offer details</dt><dd>'+o.what+'</dd></div><div><dt>Fees &amp; the catch</dt><dd>'+o.catch+'</dd></div>' +
       '<div><dt>Cash it out</dt><dd>'+o.cashit+'</dd></div>' +
       (o.deep ? '<div><dt>What does not count</dt><dd>'+o.deep.notcount+'</dd></div>' +
       '<div><dt>Eligibility clock</dt><dd>'+o.deep.lookback+'</dd></div>' +
@@ -2539,28 +2547,63 @@ grid.addEventListener('click', function(e){
   if(sum) sum.click();
 });
 
-/* filter tabs — preserves route state; shows match count; active state is gold underline + check icon + aria-pressed.
+/* filter tabs — preserves route state; shows match count; selected category uses aria-pressed.
    On mobile the list is paged: PAGE offers at a time behind a "Show more offers" button. */
 var offerLimit = 6;
 var OFFER_PAGE = 6;
 var showMoreBtn = document.getElementById('showMoreOffers');
 var _lastAppliedFilter = null;
 function isMobileView(){ return window.matchMedia('(max-width: 860px)').matches; }
+var searchField = document.getElementById('searchInput');
+function matchesSearch(card){
+  return card.textContent.toLowerCase().includes(searchField.value.trim().toLowerCase());
+}
+var cashChart = document.getElementById('cashChart');
+var compareCash = document.getElementById('compareCash');
+compareCash.onclick = function(){
+  cashChart.hidden = !cashChart.hidden;
+  compareCash.setAttribute('aria-expanded', String(!cashChart.hidden));
+  if(!cashChart.hidden) drawCashChart();
+};
+function drawCashChart(){
+  var entries = OFFERS.filter(o => o.cash > 0 && matchesSearch(document.getElementById('offer-' + o.id)) && (currentFilter === 'all' || currentFilter === o.cat))
+    .sort((a,b) => b.cash - a.cash);
+  cashChart.innerHTML = '<h3>Estimated cash value</h3><p>Assumes you meet all requirements, including the highest deposit tier. Excludes points and miles. Select an offer for terms.</p>';
+  if(!entries.length) cashChart.innerHTML = '<p>No matching cash offers. Points and miles are excluded.</p>';
+  entries.forEach(function(o){
+    var link = document.createElement('a');
+    link.href = '#offer-' + o.id;
+    link.innerHTML = '<span>' + o.brand + (o.cat === 'bank' ? ' · ' + o.kind.split(' · ')[1] : '') +
+      (o.unverified ? ' (Unverified)' : '') + '</span><i class="value-track" aria-hidden="true"><i style="width:' +
+      (100 * o.cash / entries[0].cash) + '%"></i></i><b>' + fmt(o.cash) + '</b>';
+    link.onclick = function(event){
+      event.preventDefault();
+      offerLimit = OFFERS.length;
+      applyFilter(currentFilter, true);
+      var target = document.getElementById('offer-' + o.id);
+      target.tabIndex = -1;
+      target.querySelector('details').open = true;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start', behavior:'instant'});
+      history.replaceState(null, '', link.hash);
+    };
+    cashChart.appendChild(link);
+  });
+}
 function applyFilter(f, keepLimit){
   currentFilter = f;
-  var fs = document.getElementById('filterSel');
-  if(fs) fs.value = f;
+
   if(!keepLimit) offerLimit = OFFER_PAGE;
   document.querySelectorAll('.tabs button').forEach(function(x){
     var on = x.getAttribute('data-filter') === f;
     x.setAttribute('aria-pressed', on ? 'true' : 'false');
-    var base = x.getAttribute('data-label') || x.textContent.replace(/^\s*/,'');
-    x.setAttribute('data-label', base);
-    x.innerHTML = (on ? '<svg class="icon" style="width:14px;height:14px;vertical-align:-2px;margin-right:5px" aria-hidden="true"><use href="#check"/></svg>' : '') + base;
+    var type = x.dataset.filter;
+    var count = OFFERS.filter(o => (type === 'all' || o.cat === type) && matchesSearch(document.getElementById('offer-' + o.id))).length;
+    x.dataset.count = count;
   });
   var matching = [];
   document.querySelectorAll('.offer').forEach(function(card){
-    if(f === 'all' || card.getAttribute('data-cat') === f) matching.push(card);
+    if((f === 'all' || card.dataset.cat === f) && matchesSearch(card)) matching.push(card);
   });
   var visible = isMobileView() ? Math.min(offerLimit, matching.length) : matching.length;
   document.querySelectorAll('.offer').forEach(function(card){ card.classList.add('hidden'); });
@@ -2580,7 +2623,8 @@ function applyFilter(f, keepLimit){
       );
     });
   }
-  filterCountEl.textContent = 'Showing ' + visible + ' of ' + matching.length + ' offers';
+  filterCountEl.textContent = matching.length ? 'Showing ' + visible + ' of ' + matching.length : 'No matching offers';
+  if(!cashChart.hidden) drawCashChart();
   if(showMoreBtn){
     var more = matching.length - visible;
     showMoreBtn.hidden = more <= 0;
@@ -2605,8 +2649,10 @@ applyFilter('all');
 
 /* awards "View full offer" — activate card filter, highlight, offer a way back */
 var backAwards = document.getElementById('backAwards');
-document.querySelectorAll('[data-goto]').forEach(function(link){
-  link.addEventListener('click', function(e){
+document.addEventListener('click', function(e){
+    var link = e.target.closest('[data-goto]');
+    if(!link) return;
+    searchField.value = '';
     e.preventDefault();
     var el = document.getElementById('offer-' + link.getAttribute('data-goto'));
     if(el) el.querySelector('.terms-view').open=true;
@@ -2619,7 +2665,6 @@ document.querySelectorAll('[data-goto]').forEach(function(link){
     el.classList.add('flash');
     setTimeout(function(){ el.classList.remove('flash'); }, 2200);
     if(history.replaceState) history.replaceState(null, '', '#offer-' + link.getAttribute('data-goto'));
-  });
 });
 
 /* ================= MY ROUTE SHEET ================= */
@@ -2629,17 +2674,19 @@ var sheetBody = document.getElementById('sheetBody');
 var sheetTotalEl = document.getElementById('sheetTotal');
 function renderSheet(){
   var chosen = OFFERS.filter(function(o){ return routeSet[o.id]; });
+  var total = routeTotal();
   if(!chosen.length){
     sheetBody.innerHTML = '<p class="sheet-empty">Nothing in your route yet. Tap “+ My Route” on any offer to add it here.</p>';
   } else {
     sheetBody.innerHTML = chosen.map(function(o){
       var adv = o.amtText ? o.amtText : fmt(o.amt);
-      return '<div class="sheet-item"><div><div class="si-name">'+o.brand+'</div><div class="si-sub">Advertised: '+adv+' '+o.amtLbl+'</div></div>' +
+      var share = o.cash / total * 100;
+      return '<div class="sheet-item"><div><div class="si-name">'+o.brand+'</div><div class="si-sub">'+o.kind+'</div><i class="value-track" aria-hidden="true"><i style="width:'+share+'%"></i></i><div class="si-sub">'+Math.round(share)+'% of route value</div><div class="si-sub">Advertised: '+adv+' '+o.amtLbl+'</div></div>' +
         '<div class="si-val"><div class="v">'+fmt(o.cash)+'</div><div class="a">est. converted</div></div>' +
         '<button type="button" class="sheet-remove" data-remove="'+o.id+'" aria-label="Remove '+o.brand+' from My Route"><svg class="icon" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>';
     }).join('');
   }
-  sheetTotalEl.textContent = fmt(routeTotal());
+  sheetTotalEl.textContent = fmt(total);
 }
 sheetBody.addEventListener('click', function(e){
   var b = e.target.closest('[data-remove]');
@@ -2838,7 +2885,8 @@ function openTargetDetails(){
   if(!el) return;
   if(el.classList && el.classList.contains('offer')){
     offerLimit = OFFERS.length;
-    applyFilter(currentFilter, true);
+    if(!matchesSearch(el)) searchField.value = '';
+    applyFilter(currentFilter === 'all' ? 'all' : el.dataset.cat, true);
     el.classList.add('expanded');
     var tg = el.querySelector('[data-toggle-offer]');
     if(tg){ tg.setAttribute('aria-expanded', 'true'); tg.querySelector('span').textContent = 'Hide details'; }
@@ -2877,23 +2925,27 @@ var ACTIVE_EDITION = 'amalfi';
     var q = new URLSearchParams(location.search).get('edition');
     if(q && HERO_EDITIONS[q]) key = q;
   } catch(e){}
-  hero.setAttribute('data-edition', key);
-  if(key !== ACTIVE_EDITION){
-    var pic = document.getElementById('heroPicture');
-    if(pic) pic.outerHTML = HERO_EDITIONS[key];
-  }
-  /* the photographic interlude follows the same edition */
-  var band = document.getElementById('photoBand');
-  if(band){
-    band.setAttribute('data-edition', key);
-    if(key !== ACTIVE_EDITION){
-      var bp = document.getElementById('bandPicture');
-      if(bp) bp.outerHTML = HERO_EDITIONS[key]
+  var destinations = {amalfi:'Amalfi Coast', como:'Lake Como', alps:'The Alps', kyoto:'Kyoto'};
+  var keys = Object.keys(HERO_EDITIONS);
+  function showScene(next){
+    key = next;
+    document.getElementById('sceneName').textContent = destinations[key];
+    if(hero.dataset.edition === key) return;
+    hero.dataset.edition = key;
+    document.getElementById('heroPicture').outerHTML = HERO_EDITIONS[key];
+    var band = document.getElementById('photoBand');
+    if(band){
+      band.dataset.edition = key;
+      document.getElementById('bandPicture').outerHTML = HERO_EDITIONS[key]
         .replace('id="heroPicture"', 'id="bandPicture"')
         .replace('class="hero-img" id="heroImg"', 'class="band-img" id="bandImg"')
         .replace('fetchpriority="high"', 'loading="lazy"');
     }
   }
+  showScene(keys.includes(key) ? key : ACTIVE_EDITION);
+  hero.querySelectorAll('.scenes button').forEach(function(button,i){
+    button.onclick = function(){ showScene(keys[(keys.indexOf(key) + (i ? 1 : -1) + keys.length) % keys.length]); };
+  });
 })();
 
 /* masthead + footer section shortcuts that also set the offer filter */
@@ -2937,19 +2989,10 @@ if(menuSearch){
   });
   function runSearch(){
     var q = input.value.trim().toLowerCase();
-    var cards = document.querySelectorAll('.offer');
-    if(!q){ if(typeof applyFilter === 'function') applyFilter(currentFilter, true); return; }
-    var n = 0;
-    cards.forEach(function(c){
-      var hit = c.textContent.toLowerCase().indexOf(q) !== -1;
-      if(hit && c.querySelector('.terms-view dl').textContent.toLowerCase().includes(q)) c.querySelector('.terms-view').open=true;
-      c.classList.toggle('hidden', !hit);
-      if(hit) n++;
+    applyFilter(currentFilter);
+    if(q) grid.querySelectorAll('.offer:not(.hidden) .terms-view').forEach(function(details){
+      if(details.querySelector('dl').textContent.toLowerCase().includes(q)) details.open = true;
     });
-    var fc = document.getElementById('filterCount');
-    if(fc) fc.textContent = n + (n === 1 ? ' offer matches' : ' offers match') + ' \u201C' + input.value.trim() + '\u201D';
-    var sm = document.getElementById('showMoreOffers');
-    if(sm) sm.hidden = true;
   }
   input.addEventListener('input', runSearch);
   input.addEventListener('keydown', function(e){
@@ -2959,10 +3002,7 @@ if(menuSearch){
   if(clear) clear.addEventListener('click', function(){ input.value = ''; runSearch(); input.focus(); });
 })();
 
-var filterSel = document.getElementById('filterSel');
-if(filterSel){
-  filterSel.addEventListener('change', function(){ applyFilter(filterSel.value); });
-}
+
 
 /* net-value calculator — runs entirely in the browser; nothing is stored or sent */
 (function(){
@@ -3025,52 +3065,37 @@ if(filterSel){
   function rowValues(row){
     return Array.prototype.map.call(row.querySelectorAll('td'), function(td){ return td.textContent.trim(); });
   }
-  function markDiffs(scope){
+  function markDiffs(){
     table.querySelectorAll('tbody tr').forEach(function(row){
       var vals = rowValues(row);
       var diff = vals.some(function(v){ return v !== vals[0]; });
       row.classList.toggle('diff', diff);
-      row.setAttribute('data-diff', diff ? '1' : '0');
     });
   }
   markDiffs();
+  var pairMode = document.getElementById('pairMode');
+  pairMode.onclick = function(){
+    var active = pairMode.closest('.awards-wrap').classList.toggle('show-pair');
+    pairMode.setAttribute('aria-pressed', String(active));
+    pairMode.textContent = active ? 'Show all cards' : 'Compare two cards';
+  };
+  var fees = Array.from(table.querySelectorAll('td.num'));
+  var maxFee = Math.max(1, ...fees.map(td => Number(td.textContent.slice(1))));
+  function feeBar(label){
+    return label + '<i class="value-track" aria-hidden="true"><i style="width:' +
+      (100 * Number(label.slice(1)) / maxFee) + '%"></i></i>';
+  }
+  fees.forEach(td => td.innerHTML = feeBar(td.textContent));
   var diffBtn = document.getElementById('cmpDiffBtn');
   if(diffBtn){
     diffBtn.addEventListener('click', function(){
       var on = diffBtn.getAttribute('aria-pressed') === 'true';
       diffBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
       diffBtn.textContent = on ? 'Show differences only' : 'Show all attributes';
-      function applyDiffToggle(){
-        table.querySelectorAll('tbody tr').forEach(function(row){
-          row.style.display = (!on && row.getAttribute('data-diff') === '0') ? 'none' : '';
-        });
-        renderMobileCmp();
-        /* newly revealed rows settle in rather than snapping */
-        if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-          table.querySelectorAll('tbody tr').forEach(function(row, i){
-            if(row.style.display !== 'none' && row.animate){
-              row.animate([{ opacity:.35 }, { opacity:1 }], { duration:140, delay:Math.min(i * 12, 36), easing:'cubic-bezier(0.22, 1, 0.36, 1)', fill:'backwards' });
-            }
-          });
-          var ml = document.getElementById('cmpMobileList');
-          if(ml && ml.animate) ml.animate([{ opacity:.35, transform:'translateY(4px)' }, { opacity:1, transform:'translateY(0)' }], { duration:150, easing:'cubic-bezier(0.34, 1.3, 0.64, 1)', fill:'backwards' });
-        }
+      renderMobileCmp();
+      if(!prefersReducedMotion() && list.animate){
+        list.animate([{opacity:.45},{opacity:1}], {duration:160, easing:'ease-out'});
       }
-      /* (4) Differences toggle — cross-fade the table out, swap rows, fade back.
-         90ms out + 150ms in keeps the whole transition inside 240ms. */
-      var wrap = table.closest ? table.closest('.cmp-wrap') : null;
-      var mobileBox = document.getElementById('cmpMobile');
-      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !wrap || !wrap.animate){ applyDiffToggle(); return; }
-      var targets = [wrap];
-      if(mobileBox) targets.push(mobileBox);
-      var outs = targets.map(function(el){ return el.animate([{ opacity:1 }, { opacity:.25 }], { duration:90, easing:'cubic-bezier(0.22, 1, 0.36, 1)', fill:'forwards' }); });
-      var first = outs[0];
-      function swapAndFadeIn(){
-        applyDiffToggle();
-        outs.forEach(function(a){ try { a.cancel(); } catch(e){} });
-        targets.forEach(function(el){ el.animate([{ opacity:.25 }, { opacity:1 }], { duration:150, easing:'cubic-bezier(0.22, 1, 0.36, 1)' }); });
-      }
-      if(first && first.finished){ first.finished.then(swapAndFadeIn).catch(swapAndFadeIn); } else { setTimeout(swapAndFadeIn, 95); }
     });
   }
   var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), function(th){ return th.textContent.trim(); }).slice(1);
@@ -3083,15 +3108,25 @@ if(filterSel){
       selB.add(new Option(h, i));
     });
     selA.value = '0'; selB.value = '1';
+    var artwork = table.querySelectorAll('.cmp-art');
     window.renderMobileCmp = function(){
+      [selA,selB].forEach(function(sel){
+        var img = artwork[sel.selectedIndex].cloneNode();
+        var old = sel.parentNode.querySelector('img');
+        if(old) old.remove();
+        sel.after(img);
+      });
       var a = parseInt(selA.value, 10), b = parseInt(selB.value, 10);
       var showDiffOnly = diffBtn && diffBtn.getAttribute('aria-pressed') === 'true';
       var out = '';
       table.querySelectorAll('tbody tr').forEach(function(row){
-        if(showDiffOnly && row.getAttribute('data-diff') === '0') return;
+
         var attr = row.querySelector('th').textContent.trim();
         var vals = rowValues(row);
-        var diff = row.getAttribute('data-diff') === '1';
+        var diff = vals[a] !== vals[b];
+        if(showDiffOnly && !diff) return;
+        if(attr === 'Annual fee') vals = vals.map(feeBar);
+        if(attr === 'Full offer') vals = Array.from(row.querySelectorAll('a'), link => link.outerHTML);
         out += '<div class="cmp-m-row' + (diff ? ' diff' : '') + '"><p class="cmp-m-attr">' + attr + (diff ? ' · differs' : '') + '</p><div class="cmp-m-vals"><div><strong>' + heads[a] + '</strong>' + vals[a] + '</div><div><strong>' + heads[b] + '</strong>' + vals[b] + '</div></div></div>';
       });
       list.innerHTML = out || '<p class="checked-note">No differing attributes between these two cards.</p>';
