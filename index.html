@@ -1625,7 +1625,10 @@ html, body{ overflow-x:clip; }
     <picture id="heroPicture"><source media="(max-width:599px)" srcset="/img/f6f1c86d8557.webp" /><img class="hero-img" id="heroImg" alt="" src="/img/be9a646405ed.webp" srcset="/img/29e50f490d54.webp 1200w, /img/be9a646405ed.webp 1800w, /img/57ae16b707aa.webp 2172w" sizes="100vw" fetchpriority="high" /></picture>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="scenes">
-      <span id="sceneName" aria-live="polite"></span>
+      <span id="sceneName" aria-live="off"></span>
+      <button type="button" id="scenePlay" aria-label="Pause slideshow">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg>
+      </button>
       <button type="button" aria-label="Previous destination"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
       <button type="button" aria-label="Next destination"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
@@ -2927,12 +2930,54 @@ var ACTIVE_EDITION = 'amalfi';
   } catch(e){}
   var destinations = {amalfi:'Amalfi Coast', como:'Lake Como', alps:'The Alps', kyoto:'Kyoto'};
   var keys = Object.keys(HERO_EDITIONS);
-  function showScene(next){
+  var toggle = document.getElementById('scenePlay');
+  var label = document.getElementById('sceneName');
+  var motion = matchMedia('(prefers-reduced-motion: reduce)');
+  var playing = !motion.matches;
+  var visible = false;
+  var timer, request = 0;
+  function schedule(){
+    clearTimeout(timer);
+    if(playing && visible && !document.hidden){
+      timer = setTimeout(function(){ advance(1); }, 7000);
+    }
+  }
+  function setPlaying(on){
+    playing = on;
+    toggle.setAttribute('aria-label', on ? 'Pause slideshow' : 'Play slideshow');
+    toggle.querySelector('path').setAttribute('d', on ? 'M5 4h3v12H5zm7 0h3v12h-3z' : 'M6 3l11 7-11 7z');
+    label.setAttribute('aria-live', on ? 'off' : 'polite');
+    schedule();
+  }
+  function advance(direction){
+    showScene(keys[(keys.indexOf(key) + direction + keys.length) % keys.length]);
+    schedule();
+  }
+  async function showScene(next){
+    var token = ++request;
     key = next;
-    document.getElementById('sceneName').textContent = destinations[key];
-    if(hero.dataset.edition === key) return;
-    hero.dataset.edition = key;
-    document.getElementById('heroPicture').outerHTML = HERO_EDITIONS[key];
+    if(hero.dataset.edition === next){
+      label.textContent = destinations[next];
+      return;
+    }
+    // Keep the previous photo in place until the responsive source is ready.
+    var template = document.createElement('template');
+    template.innerHTML = HERO_EDITIONS[next];
+    var picture = document.adoptNode(template.content.firstElementChild);
+    try { await picture.querySelector('img').decode(); }
+    catch(e){ return; }
+    if(token !== request) return;
+    var previous = document.getElementById('heroPicture');
+    previous.removeAttribute('id');
+    previous.querySelector('img').removeAttribute('id');
+    previous.after(picture);
+    if(motion.matches || !picture.animate) previous.remove();
+    else {
+      var fade = picture.animate([{opacity:0},{opacity:1}], {duration:850, easing:'ease-in-out'});
+      fade.finished.then(function(){ previous.remove(); });
+    }
+    hero.dataset.edition = next;
+    label.textContent = destinations[next];
     var band = document.getElementById('photoBand');
     if(band){
       band.dataset.edition = key;
@@ -2943,9 +2988,17 @@ var ACTIVE_EDITION = 'amalfi';
     }
   }
   showScene(keys.includes(key) ? key : ACTIVE_EDITION);
-  hero.querySelectorAll('.scenes button').forEach(function(button,i){
-    button.onclick = function(){ showScene(keys[(keys.indexOf(key) + (i ? 1 : -1) + keys.length) % keys.length]); };
+  toggle.onclick = function(){ setPlaying(!playing); };
+  hero.querySelectorAll('.scenes button:not(#scenePlay)').forEach(function(button,i){
+    button.onclick = function(){ advance(i ? 1 : -1); };
   });
+  setPlaying(playing);
+  motion.addEventListener('change', function(){ if(motion.matches) setPlaying(false); });
+  document.addEventListener('visibilitychange', schedule);
+  new IntersectionObserver(function(entries){
+    visible = entries[0].isIntersecting;
+    schedule();
+  }).observe(hero);
 })();
 
 /* masthead + footer section shortcuts that also set the offer filter */
